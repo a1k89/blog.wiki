@@ -1,8 +1,8 @@
-#### Init
+#### Prepare
 Django model with image field
 
-#### Purpose
-Resize image to some template size (typed size)
+#### Problems
+* Images from users is so big
 
 #### Short
 * Catch original image from field
