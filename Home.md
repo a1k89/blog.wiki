@@ -1,6 +1,4 @@
-* This is not a tutorial
-* Each post have a `text pattern`
-
+* It's not a tutorial
 
 
 
