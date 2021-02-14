@@ -1,5 +1,5 @@
 #### Prepare
-Django model with image field
+* Django model with image field
 
 #### Problems
 * Images from users is so big
