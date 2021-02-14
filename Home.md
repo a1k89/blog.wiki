@@ -1,4 +1,3 @@
-* This is my simple blog
 * This is not a tutorial
 * Each post have a `text pattern`
 
