@@ -1,3 +1,7 @@
+Hello, my dear friend!
+
+
+***
 ### Django
   
 * [Deploy Django](https://github.com/a1k89/blog/wiki/Deploy-Django-on-Debian-server)
