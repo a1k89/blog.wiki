@@ -8,6 +8,8 @@
 
 * [Django in-app purchase verify](https://github.com/a1k89/blog/wiki/Verify-in-app-purchase-through-Django)
 
+* [Django best packages] (https://github.com/a1k89/blog/wiki/Django-best-packages-(my-list))
+
 ### Swift
 
 ### Mindsets
