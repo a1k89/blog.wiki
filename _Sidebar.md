@@ -11,7 +11,7 @@
 * [Django best packages](https://github.com/a1k89/blog/wiki/Django-best-packages-(my-list))
 
 ### Swift
-### Architecture
+### Software development
 
 ### Mindsets
 
