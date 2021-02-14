@@ -1,17 +1,17 @@
-####Init
+#### Init
 Django model with image field
 
-####Purpose
+#### Purpose
 Resize image to some template size (typed size)
 
-####Short
+#### Short
 * Catch original image from field
 * Resize it through `PIL` and save to `BytesIO` *output*
 * Send `output` to `ContentFile`
 * Send `ContentFile` to `File`
 * Run `self.avatar.save(<name>, file, save=False)` in model save method
 
-####Detail
+#### Detail
 ResizeImageMixin
 
 ```
