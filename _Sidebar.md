@@ -19,3 +19,5 @@
 ### Mindsets
 
 * [Do you like work remotely?](https://github.com/a1k89/blog/wiki/Do-you-like-work-remotely%3F)
+
+* [Django. My way](https://github.com/a1k89/blog/wiki/Django.-My-way)
