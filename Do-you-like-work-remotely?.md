@@ -1,7 +1,7 @@
 #### Prepare
 I've been working remotely since 2008. And by this time I have a list of my `remotely rules`.
 ### Rules
-* Find out your `productivity time` and use it maximum
+* Find out your `productivity time` and use it as maximum as possible
 * Separate `home` and `office`
 * Switch off all social networking by `productivity time`
 * Plan your `work` and `other` tasks (Trello, GitHub wiki and etc)
@@ -12,3 +12,4 @@ I've been working remotely since 2008. And by this time I have a list of my `rem
    * Do it
    ....
 * Sport activity as more as possible. For me, running 5-7 km every morning is a perfect start of a day
+
