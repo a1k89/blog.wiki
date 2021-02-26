@@ -2,7 +2,7 @@
 I've been working remotely since 2008. And by this time I have a list of my `remotely rules`.
 ### Rules
 * Find out your `productivity time` and use it as maximum as possible
-* Separate `home` and `office`
+* Separate `home` and `office`. The perfect variant: rent small office for your and your friend. But if you work from home, make `office-home-style` in your room
 * Switch off all social networking by `productivity time`
 * Plan your `work` and `other` tasks (Trello, GitHub wiki and etc)
 * Use `Rule of 3 tasks`. 
