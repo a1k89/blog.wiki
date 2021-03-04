@@ -1,7 +1,7 @@
 ### Prepare
 * You have a Django and Django rest framework
 * You have `User` with `Profile` as `one-to-one` relations
-* You have `UserSerializer`:
+* You have serializers:
 ```python
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
