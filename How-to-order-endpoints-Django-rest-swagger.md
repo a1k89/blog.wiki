@@ -4,14 +4,14 @@
 * You have some endpoints
 
 ### Problem
-* Finally you have unordered list of endpoints. The big deal for your frontend friends)
+* Unordered list of endpoints and upset frontend developers
 
 ### Solution
 urls.py
 ```python
 from drf_yasg.inspectors import SwaggerAutoSchema
 
-class CustomAutoSchema(SwaggerAutoSchema):
+class OrderedSwaggerAutoSchema(SwaggerAutoSchema):
    def get_tags(self, operation_keys=None):
       tags = self.overrides.get('tags', None) or getattr(self.view, 'tags', [])
       if not tags:
@@ -20,13 +20,9 @@ class CustomAutoSchema(SwaggerAutoSchema):
 ```
 settings.py
 ```python
-SWAGGER_SETTINGS = {"DEFAULT_AUTO_SCHEMA_CLASS": "path.to.your.CustomAutoSchema"}
+SWAGGER_SETTINGS = {"DEFAULT_AUTO_SCHEMA_CLASS": "path.to.your.OrderedSwaggerAutoSchema"}
 ```
-```python
-settings.py
 
-SWAGGER_SETTINGS = {"DEFAULT_AUTO_SCHEMA_CLASS": "path.to.your.CustomAutoSchema"}
-```
 helper.py
 ```python
 import enum
