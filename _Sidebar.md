@@ -10,6 +10,8 @@
 
 * [Django best packages](https://github.com/a1k89/blog/wiki/Django-best-packages-(my-list))
 
+* [Swagger groups of endpoints](https://github.com/a1k89/blog/wiki/How-to-order-endpoints-Django-rest-swagger)
+
 ### Swift
 
 ### Software development
