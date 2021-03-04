@@ -89,3 +89,9 @@ def send_sms_async(identifier: int):
         provider.send_private_sms(code.phone, code.code)
 ```
 
+#### Conslusion
+* Celery with redis (or another backend) is a good way for your asynchronous django projects. 
+* You may create as many tasks as you wish
+* You may choose a class-way for celery tasks
+* Use celery monitoring tool - [flower](https://flower.readthedocs.io/en/latest/) to control your asynchronous tasks
+
