@@ -35,8 +35,7 @@ class Tags(enum.Enum):
 ```
 And finally in your views:
 ```python
-class TestGenericApiView(generics.ListCreateAPIView,
-                              generics.GenericAPIView):
+class TestGenericApiView(generics.ListCreateAPIView, generics.GenericAPIView):
     """
     List/create something
     """
