@@ -6,8 +6,6 @@
 
 * [Resize images until save](https://github.com/a1k89/blog/wiki/Resize-image-before-save-in-Django)
 
-* [Django in-app purchase verify](https://github.com/a1k89/blog/wiki/Verify-in-app-purchase-through-Django)
-
 * [Django best packages](https://github.com/a1k89/blog/wiki/Django-best-packages-(my-list))
 
 * [Swagger groups of endpoints](https://github.com/a1k89/blog/wiki/How-to-order-endpoints-Django-rest-swagger)
