@@ -10,6 +10,7 @@
   * Device A work offline
   * Device B work offline
   * Both devices got online and start synchronization
+* How to sync media? (photo/audio/video/files)? iCloud?
 
 ### Thinking about
 * We must to split our work:
@@ -36,3 +37,8 @@
 5. For full control: **send to server model-by-model**
 6. Run service on every application start
 
+#### Plan C:
+1. Create `SyncService`
+2. Register models to observe in `SyncService`
+3. When something change in model (create/update) we send our model to server `immediately`
+4. If error or something else mark our model in `SyncModel` (from `Plan B`)
