@@ -42,3 +42,21 @@
 2. Register models to observe in `SyncService`
 3. When something change in model (create/update) we send our model to server `immediately`
 4. If error or something else mark our model in `SyncModel` (from `Plan B`) and synchronize `SyncModel` in the future
+
+### Thinking about server side
+#### Plan A:
+1. Create models 1:1 as realm
+2. Write a `SyncService`
+3. Got a data to sync. Resolve name of model and write data to model
+4. We must to watch on `created_at` field. If incoming `created_at` less `created_at` in our server model - ignore updates and send to client model from server. By default - update (or create) new instance of model.
+5. We have a problems with relations and ordering
+
+#### Plan B:
+1. Create single `SyncModel`: `owner, created_at, json_data, model_name, uid`
+2. Write a `SyncService`
+3. Got a data to sync
+4. Got `owner`, `model_name` and `created_at`. Got `body` (our data)
+5. Find a row: `owner + model_name + uid`
+6. If row exist check `created_at` field and follow `point4 from Plan A`
+7. If not exist create new row
+8. In this we not thinking about relations or another field. We simple create/update rows
