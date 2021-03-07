@@ -51,6 +51,7 @@
 4. We must to watch on `created_at` field. If incoming `created_at` less `created_at` in our server model - ignore updates and send to client model from server. By default - update (or create) new instance of model.
 5. We have a problems with relations and ordering
 
+
 #### Plan B:
 1. Create single `SyncModel`: `owner, created_at, json_data, model_name, uid`
 2. Write a `SyncService`
