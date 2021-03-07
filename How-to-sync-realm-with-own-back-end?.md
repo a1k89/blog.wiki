@@ -1,6 +1,6 @@
 ### Prepare
-* ios applications (swift) with `realm`
-* Django with postgres on back-end side
+* iOS application (swift) with `realm`
+* Django with postgresql on back-end side
 * We want to provide full offline work (now it's work by default) and synchronize offline data via all account devices
 
 ### Problems
@@ -17,6 +17,7 @@
     * Realm-part (swift)
     * Back-end part (python/django)
 * Server: is our **single place of truth**
+* Conflicts fule: **last writer wins**
 
 ### Thinking about mobile part
 #### Plan A:
