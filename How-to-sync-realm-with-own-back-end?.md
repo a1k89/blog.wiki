@@ -78,9 +78,7 @@ typealias Syncable = Object & Uploadable
 typealias SyncableMappable = Object & Uploadable & Mappable
 
 struct UpdateStruct {
-    let objects:[Data]
-    let params: [Parameters]
-    let identifier: [String]
+    let identifiers: [String]
     let resourceTypes:[String]
 }
 ```
