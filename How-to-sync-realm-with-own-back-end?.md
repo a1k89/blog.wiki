@@ -82,7 +82,7 @@ struct UpdateStruct {
     let resourceTypes:[String]
 }
 ```
-2. Create extension for `Uploadable`:
+2. Create extension for `Uploadable`. Use `notification system` from realm. `Static func` is a class method to register models and check all updates. Closure of this method return type of model and identifier.
 ```swift
 extension Uploadable where Self: Object {
     static func registerNotificationObserver(for realm: Realm,
@@ -112,4 +112,45 @@ extension Uploadable where Self: Object {
         return notificationToken
     }
 }
+```
+
+3. Create `SyncService`:
+```swift
+import Foundation
+import RealmSwift
+import ObjectMapper
+import AlamofireObjectMapper
+import Alamofire
+
+
+final class SyncService:NSObject, ApplicationService {
+    static let shared: SyncService = SyncService()
+
+    private override init() {}
+    
+    var tokens: [NotificationToken] = [NotificationToken]()
+    
+    var modelTypes:[Syncable.Type] = [
+        User.self
+    ]
+    
+}
+
+extension SyncService {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        return true
+    }
+}
+
+
+extension SyncService {
+    func register() {
+        let realm = try! Realm()
+        tokens = modelTypes.compactMap{$0.registerNotificationObserver(for: realm) { updates in
+            print("updates: ", updates)
+        }}
+    }
+    
+}
+
 ```
