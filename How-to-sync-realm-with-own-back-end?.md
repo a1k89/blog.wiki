@@ -155,3 +155,27 @@ extension SyncService {
 
 ```
 Now if we change `User` model we will see in console type of model and identifier. Good.
+
+4. The next step: after got a `Updates` structure try to send changes to server (through API). If has error we will save `Updates` structure in our cache  `SyncQueueModel`. We save in one string: `<userUID>_<modelName>_<instanceUID>`
+
+```swift
+protocol SyncQueueModelProtocol {
+    var compoundKey: String { get }
+    var createdAt: Date { get }
+}
+
+class SyncQueueModel: Object, SyncQueueModelProtocol {
+    @objc dynamic var compoundKey:String  = ""
+    @objc dynamic var createdAt: Date = Date()
+    
+    override static func primaryKey() -> String? {
+        return "compoundKey"
+    }
+    
+    func configure(userUID:String, modelType: String, identifier: String, data:Data){
+        let key = "\(userUID)_\(modelType)_\(identifier)"
+        self.compoundKey = key
+    }
+}
+
+```
