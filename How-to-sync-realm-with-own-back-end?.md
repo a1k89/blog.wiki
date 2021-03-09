@@ -154,3 +154,4 @@ extension SyncService {
 }
 
 ```
+Now if we change `User` model we will see in console type of model and identifier. Good.
