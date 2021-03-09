@@ -18,6 +18,7 @@
     * Back-end part (python/django)
 * Server: is our **single place of truth**
 * Conflicts fule: **last writer wins**
+* We don't delete any instance. We set as `is_delete` flag and filter on client
 
 ### Thinking about mobile part
 #### Plan A:
@@ -41,8 +42,8 @@
 #### Plan C (Plan B mixin):
 1. Create `SyncService`
 2. Register models to observe in `SyncService`
-3. When something change in model (create/update) we send our model to server `immediately`
-4. If error or something else mark our model in `SyncModel` (from `Plan B`) and synchronize `SyncModel` in the future
+3. When something change in model (create/update) we send our model instance to server `immediately`
+4. If has error or something else mark our model in `SyncModel` (from `Plan B`) and synchronize `SyncModel` in the future
 
 ### Thinking about server side
 #### Plan A:
@@ -62,3 +63,55 @@
 6. If row exist check `created_at` field and follow `point4 from Plan A`
 7. If not exist create new row
 8. In this we not thinking about relations or another field. We simple create/update rows
+
+
+### Realization
+#### Swift (realm)
+1. Create `Uploadable` protocol and some helpers:
+```swift
+protocol Uploadable: Codable, Mappable {
+    var resourseType: String { get }
+    var uid: String { get }
+}
+
+typealias Syncable = Object & Uploadable
+typealias SyncableMappable = Object & Uploadable & Mappable
+
+struct UpdateStruct {
+    let objects:[Data]
+    let params: [Parameters]
+    let identifier: [String]
+    let resourceTypes:[String]
+}
+```
+2. Create extension for `Uploadable`:
+```swift
+extension Uploadable where Self: Object {
+    static func registerNotificationObserver(for realm: Realm,
+                                             callback: @escaping(UpdateStruct) -> Void) -> NotificationToken{
+    
+        let objects = realm.objects(self)
+        let notificationToken = objects.observe { changes in
+            switch changes {
+                case .update(let collections, _, let insertions, let modifications):
+                    if collections.isEmpty { return }
+                    
+                    var response = insertions.map{collections[$0]}
+                        response += modifications.map{collections[$0]}
+                                    
+                    let prepare = UpdateStruct(identifiers:  response.map{$0.uid},
+                                               resourceTypes: response.map{$0.resourseType})
+                    
+
+                    callback(prepare)
+                    
+                    break
+
+                default:
+                    break
+            }
+        }
+        return notificationToken
+    }
+}
+```
