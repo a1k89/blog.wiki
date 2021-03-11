@@ -54,3 +54,24 @@ def _async_post_save_handler(notifier: Notifier):
     some other logic
     """
 ```
+
+3. Add to `apps.py`:
+```python
+
+from django.apps import AppConfig
+
+
+class NotifierConfig(AppConfig):
+    name = 'notifier'
+
+    def ready(self):
+        from apps.notifier.tasks import register_models
+        register_models() # here!
+```
+
+Save and run django and run celery.
+
+### Conclusion
+* Through `celery` you may create async handlers to your Django models
+* This solution is great for separated `post_save` logic
+
