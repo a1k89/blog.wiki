@@ -178,3 +178,48 @@ class SyncQueueModel: Object, SyncQueueModelProtocol {
 }
 
 ```
+
+### Backend
+Rules:
+* All models must have: `owner, uid, modify_at` fields
+
+Mark: As example use `User` model
+
+1. Create app `data`. Add `models.py`
+2. Add to `models.py`:
+```python
+
+from django.db import models
+from django.contrib.auth import get_user_model
+
+class User(get_user_model()):
+    class Meta:
+        proxy = True
+
+    @property
+    def owner(self):
+        return self
+
+```
+3. Serializers.py
+
+```python
+class UserSerializer(ModelSerializer):
+    name = serializers.CharField(source='fio')
+    jwt_token = serializers.CharField(read_only=True)
+    modify_at = TimestampField()
+
+    class Meta:
+        model = User
+        fields = [
+            'uid',
+            'name',
+            'email',
+            'modify_at',
+            'jwt_token',]
+
+        read_only_fields = (
+            'uid',
+            'jwt_token',
+        )
+```
