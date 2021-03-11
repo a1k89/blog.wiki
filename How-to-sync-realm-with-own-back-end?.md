@@ -223,3 +223,102 @@ class UserSerializer(ModelSerializer):
             'jwt_token',
         )
 ```
+4. Create entry point:
+```python
+serializers.py
+
+class SyncSerializer(serializers.Serializer):
+    uid = serializers.UUIDField()
+    model = serializers.CharField()
+    modify_at = TimestampField()
+    data = serializers.JSONField()
+
+```
+
+5. Create `SyncService`:
+```python
+import pytz
+
+from django.apps import apps
+from django.db import transaction
+from django.core import exceptions
+from django.contrib.auth import get_user_model
+
+from rest_framework.exceptions import PermissionDenied
+
+from rest_framework import serializers
+
+User = get_user_model()
+
+
+class SyncService:
+    def __init__(self, request, uid, model, data, modify_at):
+        app_label, model_name = model.split('.')
+
+        self.request = request
+        self.uid = uid
+        self.modify_at = modify_at
+        self.model = apps.get_model(app_label=app_label,
+                                    model_name=model_name)
+        self.data = data
+
+
+    @classmethod
+    def execute(cls, *args, **kwargs):
+        instance = cls(*args, **kwargs)
+
+        with transaction.atomic():
+            return instance.sync()
+
+    def get_serializer_class(self):
+        return self.model.get_serializer()
+
+    def get_serializer(self, *args, **kwargs):
+        serializer_class = self.get_serializer_class()
+
+        return serializer_class(*args, **kwargs)
+
+    def check_object_permissions(self, instance):
+        if self.request.user != instance.owner:
+            raise PermissionDenied()
+
+    def is_newest(self, instance):
+        """
+        Check incoming and instance datetime. Both must be use utc
+
+        """
+        if instance is None:
+            return True
+
+        if self.modify_at.tzinfo != pytz.utc:
+            raise serializers.ValidationError(detail={'detail': 'Date is not utc'})
+
+        return self.modify_at >= instance.modify_at
+
+    def get_instance(self):
+        kwargs = {'uid': self.uid,
+                  'owner': self.request.user}
+        if issubclass(self.model, User):
+            kwargs.pop('owner')
+
+        instance = self.model.objects\
+            .filter(**kwargs)\
+            .first()
+
+        return instance
+
+    def sync(self):
+        instance = self.get_instance()
+        self.check_object_permissions(instance)
+        serializer = self.get_serializer(instance=instance, data=self.data)
+
+        if serializer.is_valid():
+            if self.is_newest(instance):
+                serializer.save()
+
+            return serializer.data
+
+        else:
+            print(serializer.errors)
+
+```
