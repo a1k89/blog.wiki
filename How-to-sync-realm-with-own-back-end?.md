@@ -201,11 +201,13 @@ class User(get_user_model()):
         return self
 
 ```
-3. Serializers.py
+3. Create serializer classes
 
 ```python
+serializers.py
+
 class UserSerializer(ModelSerializer):
-    name = serializers.CharField(source='fio')
+    name = serializers.CharField(source='first_name')
     jwt_token = serializers.CharField(read_only=True)
     modify_at = TimestampField()
 
@@ -241,27 +243,25 @@ import pytz
 
 from django.apps import apps
 from django.db import transaction
-from django.core import exceptions
 from django.contrib.auth import get_user_model
 
 from rest_framework.exceptions import PermissionDenied
 
-from rest_framework import serializers
+from api.v1.exceptions import ServiceException
 
 User = get_user_model()
 
 
 class SyncService:
-    def __init__(self, request, uid, model, data, modify_at):
+    def __init__(self, request, model, uid, modify_at, data):
         app_label, model_name = model.split('.')
 
         self.request = request
-        self.uid = uid
+        self.identifier = uid
         self.modify_at = modify_at
         self.model = apps.get_model(app_label=app_label,
                                     model_name=model_name)
         self.data = data
-
 
     @classmethod
     def execute(cls, *args, **kwargs):
@@ -291,13 +291,14 @@ class SyncService:
             return True
 
         if self.modify_at.tzinfo != pytz.utc:
-            raise serializers.ValidationError(detail={'detail': 'Date is not utc'})
+            raise ServiceException('Date is not utc')
 
         return self.modify_at >= instance.modify_at
 
     def get_instance(self):
-        kwargs = {'uid': self.uid,
+        kwargs = {'uid': self.identifier,
                   'owner': self.request.user}
+
         if issubclass(self.model, User):
             kwargs.pop('owner')
 
@@ -310,7 +311,8 @@ class SyncService:
     def sync(self):
         instance = self.get_instance()
         self.check_object_permissions(instance)
-        serializer = self.get_serializer(instance=instance, data=self.data)
+        serializer = self.get_serializer(instance=instance,
+                                         data=self.data)
 
         if serializer.is_valid():
             if self.is_newest(instance):
@@ -318,12 +320,10 @@ class SyncService:
 
             return serializer.data
 
-        else:
-            print(serializer.errors)
-
+        raise ServiceException(serializer.errors)
 ```
 
-6. Create `APIView`:
+6. Create `APIView` view:
 ```python
 api.v1.sync.py:
 
@@ -338,15 +338,16 @@ from apps.data.services.sync import SyncService
 class SyncGenericApiView(APIView):
     def post(self, request, *args, **kwargs):
         serializer = SyncSerializer(data=request.data)
+
         if serializer.is_valid():
             validated_data = serializer.validated_data
             validated_data['request'] = self.request
             result = SyncService.execute(**validated_data)
-            return Response(result,
-                            status=status.HTTP_200_OK)
-        else:
-            return Response(serializer.errors,
-                            status=status.HTTP_400_BAD_REQUEST)
+
+            return Response(result)
+
+        return Response(serializer.errors,
+                        status.HTTP_400_BAD_REQUEST)
 
 ```
 
@@ -358,3 +359,5 @@ urlpatterns += [
     path('sync/', SyncGenericApiView.as_view())
 ]
 ```
+
+And this is all. Now we have single class to synchronize our incoming data to models.
