@@ -1,7 +1,7 @@
 ### Prepare
-* iOS application (swift) with `realm`
-* Django with postgresql on back-end side
-* We want to provide full offline work (now it's work by default) and synchronize offline data via all account devices
+* iOS application (swift) with `realm` (or android)
+* Django with `PostgreSQL`
+* We want to provide full offline work (now it's work by default) and `synchronize` offline data through all account devices
 
 ### Problems
 * Which algorithm?
@@ -10,20 +10,20 @@
   * Device A work offline
   * Device B work offline
   * Both devices got online and start synchronization
-* How to sync media? (photo/audio/video/files)? iCloud?
+* How to sync media? (photo/audio/video/files)? iCloud? Base64? Upload to our media server?
 
 ### Thinking about
 * We must to split our work:
     * Realm-part (swift)
-    * Back-end part (python/django)
+    * Back-end part (python/Django)
 * Server: is our **single place of truth**
-* Conflicts fule: **last writer wins**
-* We don't delete any instance. We set as `is_delete` flag and filter on client
+* Conflicts: **last writer wins**
+* We don't delete any instance. We set `is_delete` flag only
 
 ### Thinking about mobile part
 #### Plan A:
 1. Add to all models field `is_synced (bool)`. 
-2. On create: `is_synced=false`
+2. When created: `is_synced=false`
 3. When we change model set `is_synced=false`
 4. Run service and collect all no-synced models and send it to server
 5. Get response from server and update our models. Set `is_synced=true`.
@@ -45,14 +45,13 @@
 3. When something change in model (create/update) we send our model instance to server `immediately`
 4. If has error or something else mark our model in `SyncModel` (from `Plan B`) and synchronize `SyncModel` in the future
 
+
 ### Thinking about server side
 #### Plan A:
 1. Create models 1:1 as realm
-2. Write a `SyncService`
-3. Got a data to sync. Resolve name of model and write data to model
-4. We must to watch on `created_at` field. If incoming `created_at` less `created_at` in our server model - ignore updates and send to client model from server. By default - update (or create) new instance of model.
-5. We have a problems with relations and ordering
-
+2. Create `SyncService`
+3. Create `SyncSerializer` (entry point and first serialization)
+4. `client data` -> `SyncSerializer` -> `SyncService` -> get `uid, modify_at, model, data` -> compare `modify_at` -> update/ignore -> `200 response`
 
 #### Plan B:
 1. Create single `SyncModel`: `owner, created_at, json_data, model_name, uid`
