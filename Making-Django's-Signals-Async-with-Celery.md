@@ -15,4 +15,42 @@
 ### Solution
 1. Create `Notifier` app. Add `tasks.py`
 2. Add to `tasks.py`:
-<script src="https://gist.github.com/a1k89/dea835731cc1da9b789e05ad589cfaf7.js"></script>
+```python
+
+import uuid
+from collections import namedtuple
+
+from django.db.models.signals import post_save
+
+from run_celery import app
+from some_apps.models import SomeModel1, SomeModel2, SomeModel3
+
+Notifier = namedtuple('Notifier', 'class_name, identifier')
+
+models = [
+  SomeModel1, 
+  SomeModel2, 
+  SomeModel3
+]
+
+
+def register_models():
+    for model in models:
+        post_save.connect(_post_save,
+                          sender=model,
+                          dispatch_uid=uuid.uuid4())
+
+
+def _post_save(sender, instance, **kwargs):
+    notifier = Notifier(class_name=instance.__class__.__name__,
+                        identifier=instance.pk)
+    _async_post_save_handler.delay(notifier)
+
+
+@app.task
+def _async_post_save_handler(notifier: Notifier):
+    """
+    Get model and instance from notifier object and then make
+    some other logic
+    """
+```
