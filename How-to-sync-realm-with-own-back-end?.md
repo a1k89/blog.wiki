@@ -322,3 +322,39 @@ class SyncService:
             print(serializer.errors)
 
 ```
+
+6. Create `APIView`:
+```python
+api.v1.sync.py:
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+
+from api.v1.serializers import SyncSerializer
+from apps.data.services.sync import SyncService
+
+
+class SyncGenericApiView(APIView):
+    def post(self, request, *args, **kwargs):
+        serializer = SyncSerializer(data=request.data)
+        if serializer.is_valid():
+            validated_data = serializer.validated_data
+            validated_data['request'] = self.request
+            result = SyncService.execute(**validated_data)
+            return Response(result,
+                            status=status.HTTP_200_OK)
+        else:
+            return Response(serializer.errors,
+                            status=status.HTTP_400_BAD_REQUEST)
+
+```
+
+7. Add endpoint url:
+```python
+urls.py
+
+urlpatterns += [
+    path('sync/', SyncGenericApiView.as_view())
+]
+```
