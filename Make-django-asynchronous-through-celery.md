@@ -1,16 +1,16 @@
 #### Prepare
-* Django project with long-time-actions (send email, send SMS)
+* You have a Django project with long-time tasks (ex.:send email, send SMS, send PUSH notifications)
 
 #### Problems
-* Send email or send sms take a time
-* Django synchronous by default. If we send request (for example, through API) we must to wait until actions completed
+* Tasks take a long time
+* Users must to wait until actions completed
 
-#### Short
+#### Short description
 * Install broker (redis) globally
-* Install celery python library
+* Install `celery python` library
 * Configure celery in `settings`
-* Write some `async` function
-* Run celery through command in console
+* Write `async` function
+* Run celery through command in console or run deamon (production)
 
 #### Detail
 1. Install `Redis`:
@@ -24,13 +24,14 @@ Check:
 PONG
 127.0.0.1:6379> 
 ```
-2. Install `celery` through `pip`
+2. Install `celery`:
 ```
 pip install celery
 ```
-3. Create config file. Please don't name as `celery`. Type `run_celery`
-run_celery.py
+3. Create config file. Please don't name as `celery`. Type `run_celery`:
 ```
+run_celery.py
+
 from __future__ import absolute_import, unicode_literals
 import os
 from celery import Celery
@@ -43,6 +44,8 @@ app.config_from_object('django.conf:settings')
 
 4. In `settings.py`
 ```
+settings.py
+
 BROKER_URL = 'redis://127.0.0.1:6379/0'
 CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379'
 CELERY_ACCEPT_CONTENT = ['application/json']
@@ -73,8 +76,9 @@ CELERY_RESULT_SERIALIZER = 'json'
 
 ```
 6. Write you async task:
-tasks.py
 ```
+tasks.py
+
 from run_celery import app
 
 from django.conf import settings
@@ -89,9 +93,9 @@ def send_sms_async(identifier: int):
         provider.send_private_sms(code.phone, code.code)
 ```
 
-#### Conslusion
+#### Conclusion
 * Celery with redis (or another backend) is a good way for your asynchronous django projects. 
 * You may create as many tasks as you wish
 * You may choose a class-way for celery tasks
-* Use celery monitoring tool - [flower](https://flower.readthedocs.io/en/latest/) to control your asynchronous tasks
+* To control use [flower](https://flower.readthedocs.io/en/latest/) to control your asynchronous tasks
 
