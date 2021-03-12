@@ -14,7 +14,7 @@
 
 * [Making Django's Signals Async with Celery](https://github.com/a1k89/blog/wiki/Making-Django's-Signals-Async-with-Celery)
 
-* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end%3F)
+* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
 
 ### Swift
 
