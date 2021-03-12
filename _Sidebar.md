@@ -20,7 +20,6 @@
 
 ### Software development
 
-* [Cell reorder and save position](https://github.com/a1k89/blog/wiki/How-to-reorder-items-and-save-result)
 
 ### Mindsets
 
