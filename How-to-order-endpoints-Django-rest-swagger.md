@@ -1,12 +1,12 @@
-### Prepare
+#### Prepare
 * Your have a Django with Django rest framework
 * You have a [drf-yasg](https://github.com/axnsan12/drf-yasg) library
 * You have some endpoints
 
-### Problem
+#### Problems
 * Unordered list of endpoints and upset frontend developers
 
-### Solution
+#### Solution
 urls.py
 ```python
 from drf_yasg.inspectors import SwaggerAutoSchema
@@ -45,5 +45,5 @@ class TestGenericApiView(generics.ListCreateAPIView):
     tags = [Tags.TEST.value] # here
 
 ```
-
-Now we have groups of endpoints.
+#### Conclusion
+* Now we have groups of endpoints
