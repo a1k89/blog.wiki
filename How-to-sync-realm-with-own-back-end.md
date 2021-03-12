@@ -1,9 +1,9 @@
-### Prepare
+#### Prepare
 * iOS application (swift) with `realm` (or android)
 * Django with `PostgreSQL`
 * We want to provide full offline work (now it's work by default) and `synchronize` offline data through all account devices
 
-### Problems
+#### Problems
 * Which algorithm?
 * How to resolve: 
   * We have 2 devices for current user
@@ -12,7 +12,7 @@
   * Both devices got online and start synchronization
 * How to sync media? (photo/audio/video/files)? iCloud? Base64? Upload to our media server?
 
-### Thinking about
+#### Thinking about
 * We must to split our work:
     * Realm-part (swift)
     * Back-end part (python/Django)
@@ -20,8 +20,8 @@
 * Conflicts: **last writer wins**
 * We don't delete any instance. We set `is_delete` flag only
 
-### Thinking about mobile part
-#### Plan A:
+#### Thinking about mobile part
+##### Plan A:
 1. Add to all models field `is_synced (bool)`. 
 2. When created: `is_synced=false`
 3. When we change model set `is_synced=false`
@@ -31,7 +31,7 @@
 7. We must provide full background async task
 8. For full control **send to server model-by-model**. Send one - update. Send the next one - update
 
-#### Plan B:
+##### Plan B:
 1. We create separate model `SyncModel`
 2. We write a `service` which observe all models
 3. When something happen (update/create) we write on `SyncModel`: `modelType + identifier`
@@ -39,15 +39,15 @@
 5. For full control: **send to server model-by-model**
 6. Run service on every application start
 
-#### Plan C (Plan B mixin):
+##### Plan C (Plan B mixin):
 1. Create `SyncService`
 2. Register models to observe in `SyncService`
 3. When something change in model (create/update) we send our model instance to server `immediately`
 4. If has error or something else mark our model in `SyncModel` (from `Plan B`) and synchronize `SyncModel` in the future
 
 
-### Thinking about server side
-#### Plan A:
+#### Thinking about server side
+##### Plan A:
 1. Create models 1:1 as realm
 2. Create `SyncService`
 3. Create `SyncSerializer` (entry point and first serialization)
@@ -64,8 +64,8 @@
 8. In this we not thinking about relations or another field. We simple create/update rows
 
 
-### Realization
-#### Swift (realm)
+#### Realization
+##### Swift (realm)
 1. Create `Uploadable` protocol and some helpers:
 ```swift
 protocol Uploadable: Codable, Mappable {
@@ -179,7 +179,7 @@ class SyncQueueModel: Object, SyncQueueModelProtocol {
 
 ```
 
-### Backend
+#### Backend
 Rules:
 * All models must have: `owner, uid, modify_at` fields
 
