@@ -4,7 +4,7 @@
 #### Problems
 * Images from users is so big
 
-#### Short
+#### Short description
 * Catch original image from field
 * Resize it through `PIL` and save to `BytesIO` *output*
 * Send `output` to `ContentFile`
@@ -12,9 +12,10 @@
 * Run `self.avatar.save(<name>, file, save=False)` in model save method
 
 #### Detail
-ResizeImageMixin
 
 ```
+ResizeImageMixin
+
 import uuid
 from PIL import Image
 from io import BytesIO
@@ -38,8 +39,10 @@ class ResizeImageMixin:
         random_name = f'{uuid.uuid4()}.jpeg'
         imageField.save(random_name, file, save=False)
 ```
-models.py
+
 ```
+models.py
+
 class User(Base, AbstractUser, ResizeImageMixin):
     def __str__(self):
         return f'{self.username}'
@@ -50,3 +53,7 @@ class User(Base, AbstractUser, ResizeImageMixin):
 
         super().save(*args, **kwargs)
 ```
+
+#### Conclusion
+* Now we have converter to change our image `on the fly`
+* You may make asynchronous task to convert uploaded image. For example, use `celery` and run task after model saved
