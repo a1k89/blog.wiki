@@ -1,19 +1,19 @@
-### Prepare
+#### Prepare
 * Django project with long-task logic (for example, push notifications to mobile clients)
 * Celery
 
-### Problems
+#### Problems
 * Django signals _synchronous_ by default
 * We must to wait when transaction completed
 * Clients can to wait response for a long time
 
-### Short description
+#### Short description
 * Configure celery
 * Create applications (for example, `notifier`)
 * Configure `post_save` signal through `celery` task
 * Configure `AppConfig` to load our function
 
-### Detail
+#### Detail
 1. Create `Notifier` applications
 2. Add `tasks.py`
 ```python
@@ -74,7 +74,7 @@ class NotifierConfig(AppConfig):
 
 Save and run django and run celery.
 
-### Conclusion
+#### Conclusion
 * Through `celery` you may create async handlers to your Django models
 * This solution is great to separate `post_save` and async logic
 
