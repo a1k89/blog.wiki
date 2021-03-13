@@ -19,6 +19,10 @@ def sync_task():
                         action=action)
 
    _async_post_save_handler.delay(context._asdict()) # Here!
+```
+
+```python
+some_celery_task.py
 
 @app.task
 def _async_post_save_handler(context):
