@@ -16,6 +16,8 @@
 
 * [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
 
+* [Python namedtuple as argument to celery task](https://github.com/a1k89/blog/wiki/Python-namedtuple-as-argument-to-celery-task)
+
 ### Swift
 
 ### Software development
