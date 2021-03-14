@@ -15,7 +15,7 @@
 * All logic will be processed in asynchronous task
 
 #### Solution
-# As example I want to send push notification when user create new `Page` instance (our blog system)
+##### As example I want to send push notification when user create new `Page` instance (our blog system)
 1. Create `notifier` Django app
 2. Create `tasks.py` file. We must to provide asynchronous work to our module
 ```python
