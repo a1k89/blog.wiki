@@ -19,8 +19,8 @@
 1. Create `notifier` Django app
 2. Create `tasks.py` file. We must to provide asynchronous work to our module
 ```python
+tasks
 
-tasks.py
 import uuid
 
 from django.db.models.signals import post_save
@@ -64,7 +64,7 @@ def perform_action(context):
 Ok. Now we have a point to check instance creations and send some `context` from `django signals` to `celery task`
 3. Now we add our `register_models` function to auto load.
 ```python
-notifier.apps.py
+notifier.apps
 
 from django.apps import AppConfig
 
@@ -78,6 +78,7 @@ class NotifierConfig(AppConfig):
 ```
 And add our config to __init__:
 ```python
-apps.__init__.py
+apps.__init__
+
 default_app_config = 'apps.notifier.apps.NotifierConfig'
 ```
