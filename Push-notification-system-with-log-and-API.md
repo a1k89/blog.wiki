@@ -156,3 +156,60 @@ Ok. On this breakpoint we have:
    * action
 
 The next step: add `Notification` model and save our `Context`
+
+6. Create `Notification` model and service-manager:
+```python
+notifier.models
+
+class Notification(models.Model):
+    uid = models.UUIDField(default=uuid.uuid4,
+                           editable=True,
+                           unique=True)
+
+    name = models.CharField(max_length=250)
+    body = models.CharField( max_length=250)
+
+    recipients = models.ManyToManyField(get_user_model())
+
+    is_sended = models.BooleanField(default=False)
+    is_notify_screen = models.BooleanField(default=True)
+    is_push = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ('created_at',)
+
+    def __str__(self):
+        return self.name
+
+    def __repr__(self):
+        return self.__str__()
+```
+
+```python
+notifier.services.notification:
+
+from ..models import Notification
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+
+class NotificationService:
+    def create(self, data):
+        notification = Notification.objects.create(
+            name=data.title,
+            body=data.body,
+            is_notify_screen=data.is_screen,
+            is_push=data.is_push
+        )
+
+        if notification:
+            for recipient in data.recipients:
+                user = User.objects\
+                    .filter(uid=recipient)\
+                    .first()
+                if user is not None:
+                    notification.recipients.add(user)
+```
