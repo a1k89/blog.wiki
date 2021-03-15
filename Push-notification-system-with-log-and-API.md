@@ -214,5 +214,22 @@ class NotificationService:
                     notification.recipients.add(user)
 ```
 
-7. The next: create fabric `NotificationProcessor` to create our `Context`:
+7. The next: create simple fabric method to create `Data`:
+```python
+notifier.conf:
+from abc import ABC, abstractmethod
+
+Data = namedtuple('Data', 'title body client_action recipients is_screen is_push')
+
+class ContextFactory(ABC):
+    def __init__(self, instance, action):
+        self.instance = instance
+        self.action = action
+
+    @abstractmethod
+    def create_context(self) -> Data:
+        pass
+
+
+```
 
