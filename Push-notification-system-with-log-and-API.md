@@ -62,6 +62,7 @@ def perform_action(context):
 
 ```
 Ok. Now we have a point to check instance creations and send some `context` from `django signals` to `celery task`
+
 3. Now we add our `register_models` function to auto load.
 ```python
 notifier.apps
