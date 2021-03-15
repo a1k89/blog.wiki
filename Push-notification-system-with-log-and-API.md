@@ -213,3 +213,6 @@ class NotificationService:
                 if user is not None:
                     notification.recipients.add(user)
 ```
+
+7. The next: create fabric `NotificationProcessor` to create our `Context`:
+
