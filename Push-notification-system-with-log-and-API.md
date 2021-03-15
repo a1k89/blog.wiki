@@ -146,3 +146,13 @@ def perform_action(context):
         return
 
 ```
+
+Ok. On this breakpoint we have:
+* Asynchronous `post_save` actions
+* `perform_action` with:
+   * instance module
+   * instance class name
+   * instance identifier
+   * action
+
+The next step: add `Notification` model and save our `Context`
