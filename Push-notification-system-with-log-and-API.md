@@ -83,3 +83,66 @@ apps.__init__
 
 default_app_config = 'apps.notifier.apps.NotifierConfig'
 ```
+
+4. The next step. 
+
+As you can see our `_post_save` method have `context` variable. This is a bridge from synchronous `_post_save` and asynchronous `_async_post_save_handler` functions. I like to use `collections.namedtuple`. Add `Context` `namedtuple` with: 
+* module - model module attribute
+* class_name - instance class name
+* instance_identifier - identifier for our instance
+* action - value from `enum`: NotifierAction
+
+```python
+apps.conf
+
+from collections import namedtuple
+
+
+Context = namedtuple('Context', 'module '
+                                'class_name '
+                                'instance_identifier '
+                                'action')
+
+class NotifierAction(Enum):
+    PAGE_POST_SAVE = 'PAGE_POST_SAVE'
+    USER_POST_SAVE = 'USER_POST_SAVE'
+
+```
+Finally, change our `_post_save` method:
+
+```python
+
+def _post_save(sender, instance, **kwargs):
+    class_name = instance.__class__.__name__
+    action = f'{class_name}_POST_SAVE'.upper()
+
+    context = Context(module=instance.__module__,
+                        class_name=class_name,
+                        instance_identifier=instance.pk,
+                        action=action)
+
+    _async_post_save_handler.delay(context._asdict())
+
+```
+
+5. Get `Context` in `perform_action` asynchronous function:
+```python
+
+def perform_action(context):
+    module = context.get('module')
+    class_name = context.get('class_name')
+    instance_identifier = context.get('instance_identifier')
+    action = context.get('action')
+
+    module = module.split('.')[1]
+    model = apps.get_model(app_label=module,
+                           model_name=class_name)
+
+    instance = model.objects\
+        .filter(pk=instance_identifier)\
+        .first()
+
+    if instance is None:
+        return
+
+```
