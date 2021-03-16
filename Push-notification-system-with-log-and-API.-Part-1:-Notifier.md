@@ -1,11 +1,12 @@
 #### Prepare
-* Big Django project with DRF
+* Django project with DRF
 * We want to send push notifications on some event
-* We also want to provide API to get notifications
+* We want to provide API to get notifications
+* We want to configure: event with `api` or `push` (or `both`)
 
 #### Problems
 * Which point to connect our `notifier` app with Django?
-* We want to make fully separated application
+* Our `notifier` work as a separate app. And only listen `Django signals`
 
 #### Short description
 * Make `Django signals` as asynchronous
@@ -86,7 +87,9 @@ default_app_config = 'apps.notifier.apps.NotifierConfig'
 
 4. The next step. 
 
-As you can see our `_post_save` method have `context` variable. This is a bridge from synchronous `_post_save` and asynchronous `_async_post_save_handler` functions. I like to use `collections.namedtuple`. Add `Context` `namedtuple` with: 
+As you can see our `_post_save` method have `context` variable. 
+This is a bridge from synchronous `_post_save` and asynchronous `_async_post_save_handler` functions. 
+I like to use `collections.namedtuple`. Add `Context` `namedtuple` with: 
 * module - model module attribute
 * class_name - instance class name
 * instance_identifier - identifier for our instance
