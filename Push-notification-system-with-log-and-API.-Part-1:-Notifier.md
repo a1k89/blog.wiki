@@ -41,7 +41,7 @@ class Notification(models.Model):
 ```
 3. Register models.
 Now we want to register models and connect it with `post_save` signal.
-For example, I want create notifications for models: `Article` and `DialogMessage` and `Gift`.
+For example, I want create notifications for models: `Article` and `DialogMessage` and `Gift`. Also, we must to user `celery` after `post_save` signal completed. `@app.task` - celery application in your Django project
 
 ```python
 notifier.tasks.tasks:
