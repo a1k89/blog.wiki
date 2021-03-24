@@ -195,6 +195,18 @@ def perform_action(post_save_context):
     factory = ContextFactory(instance, action)
     context = factory.create_context()  # Create context to our model
     Notification.actions.create_notification(context)  # Create new notification
+```
 
+7. Finally, we must to start models listeners:
+```python
+from django.apps import AppConfig
+
+
+class NotifierConfig(AppConfig):
+    name = 'apps.notifier'
+
+    def ready(self):
+        from apps.notifier.tasks import register_models
+        register_models() # Here!
 ```
 
