@@ -12,10 +12,12 @@ Notification system consist of 2 separated modules:
 * Our `Notification` must be available through `API`
 * `Notification` have optional case: `PUSH` (send or not to mobile devices)
 * Our application must be separate from other applications (is like as _service_)
-* User only Django `post_save` signal
+* Use only Django `post_save` signal
 * Our application must work _asynchronous_
-* We want to provide different _icons_, title, body, data to push message
+* We want to provide different _icons_, title, body and data on a push message
 
 #### Part 1: Notifier
+1. Firstly, create `notifier` application inside Django project
+2. Create model Notification:
 
 
