@@ -182,4 +182,16 @@ class NotificationManager(models.Manager):
 
 ```
 
+6. Now we ready to finish our application.
+In `perform_action` method add:
+```python
+def perform_action(post_save_context):
+     ...
+     ...
+     
+    factory = ContextFactory(instance, action)
+    context = factory.create_context()  # Create context to our model
+    Notification.actions.create_notification(context)  # Create new notification
+
+```
 
