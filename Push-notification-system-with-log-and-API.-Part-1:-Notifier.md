@@ -110,3 +110,59 @@ def perform_action(post_save_context):
 
 ```
 
+Ok. Now we listen when was create new instance from `models` and transfer information about our instance to `_async_post_save_handler`. 
+We must to complete connect synchronous and asynchronous parts as fast as possible. All calculations, create notification and other actions we must to make in asynchronous code.
+The next step: fill our notification model. But we have different message content (because our models are different). 
+I think the good solution: create `context` fabric and pass `instance` and `action` to it.
+
+4. Create factory file and past to it:
+```python
+class ContextFactory:
+    def __init__(self, instance, action,  *args, **kwargs):
+        self.instance = instance
+        self.action = action
+        self.__dict__.update(kwargs)
+
+    def create_context(self):
+        if self.action == NotifierAction.DIALOGMESSAGE_POST_SAVE.value:
+            body = f'{self.instance.owner.first_name}: {self.instance.body}'
+            recipients = [str(x) for x in self.instance.members_uids]
+            data = Data(name=self.instance.dialog_name,
+                        body=body,
+                        recipients=recipients,
+                        client_action=ClientAction.OPEN_DIALOGE,
+                        is_notify_screen=False,
+                        is_push=True,
+                        icon=Icon.MAIL)
+
+            return data
+
+        if self.action == NotifierAction.QUESTION_POST_SAVE.value:
+            data = Data(name='New question',
+                        body=self.instance.body,
+                        client_action=ClientAction.OPEN_ANSWER_QUESTION,
+                        recipients=[
+                            str(self.instance.psychologist.uid)
+                        ],
+                        is_notify_screen=True,
+                        is_push=True,
+                        icon=Icon.INFO)
+            return data
+
+        if self.action == NotifierAction.GIFT_POST_SAVE.value:
+            data = Data(
+                name='Gift for you!',
+                body=f'User {self.instance.from_user} send a gift!',
+                recipients=[
+                    str(self.instance.owner.uid)
+                ],
+                client_action=ClientAction.OPEN_GIFTS,
+                is_notify_screen=True,
+                is_push=True,
+                icon=Icon.GIFT
+            )
+
+            return data
+```
+
+
