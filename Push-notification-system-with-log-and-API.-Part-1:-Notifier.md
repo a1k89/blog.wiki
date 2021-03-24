@@ -18,6 +18,25 @@ Notification system consist of 2 separated modules:
 
 #### Part 1: Notifier
 1. Firstly, create `notifier` application inside Django project
-2. Create model Notification:
+2. Create Notification model:
+```python
+class Notification(models.Model):
+    uid = models.UUIDField(default=uuid.uuid4,
+                           editable=True,
+                           unique=True)
+    name = models.CharField(max_length=250)
+    body = models.CharField(max_length=250)
+    recipients = models.ManyToManyField(get_user_model())
+    is_notify_screen = models.BooleanField(default=True)
+    is_push = models.BooleanField(default=True)
+    client_action = models.CharField(choices=ClientAction.choices,
+                                     default=ClientAction.NONE,
+                                     max_length=250)
+
+    icon = models.CharField(blank=True,
+                            max_length=250,
+                            choices=Icon.choices,
+                            default=Icon.INFO)
+```
 
 
