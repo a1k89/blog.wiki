@@ -180,10 +180,13 @@ class NotificationManager(models.Manager):
                 if user is not None:
                     instance.recipients.add(user) # Add User to m2m
 
+class Notification(models.Model):
+    ....
+    actions = NotificationManager()
+
 ```
 
-6. Now we ready to finish our application.
-In `perform_action` method add:
+6.Now please add in  `perform_action` method:
 ```python
 def perform_action(post_save_context):
      ...
