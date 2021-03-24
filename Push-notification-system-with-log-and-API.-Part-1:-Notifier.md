@@ -41,7 +41,8 @@ class Notification(models.Model):
 ```
 3. Register models.
 Now we want to register models and connect it with `post_save` signal.
-For example, I want create notifications for 2 models: `Article` and `DialogMessage` and `Gift`:
+For example, I want create notifications for models: `Article` and `DialogMessage` and `Gift`.
+
 ```python
 notifier.tasks.tasks:
 
@@ -57,7 +58,13 @@ def register_models():
                           sender=model,
                           dispatch_uid=uuid.uuid4())
 
+
 def _post_save(sender, instance, **kwargs):
+    """
+    Handler for our post_save. 
+    PostSaveContext is a namedtuple - context from sync post_save to async post_save handler
+    
+    """
     created = kwargs.get('created')
     if not created:
         return
@@ -74,11 +81,17 @@ def _post_save(sender, instance, **kwargs):
         lambda: _async_post_save_handler.delay(post_save_context._asdict())
     )
 
+
 @app.task
 def _async_post_save_handler(post_save_context):
     perform_action(post_save_context)
 
+
 def perform_action(post_save_context):
+    """
+    The core of notifier 
+    
+    """
     module = post_save_context.get('module')
     class_name = post_save_context.get('class_name')
     instance_identifier = post_save_context.get('instance_identifier')
