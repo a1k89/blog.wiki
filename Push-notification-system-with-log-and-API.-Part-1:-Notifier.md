@@ -16,6 +16,7 @@ Notification system consist of 2 separated modules:
 * Our application must work _asynchronous_
 * We want to provide different _icons_, title, body and data on a push message
 
+
 #### Part 1: Notifier
 1. Firstly, create `notifier` application inside Django project
 2. Create Notification model:
@@ -38,5 +39,61 @@ class Notification(models.Model):
                             choices=Icon.choices,
                             default=Icon.INFO)
 ```
+3. Register models.
+Now we want to register models and connect it with `post_save` signal.
+For example, I want create notifications for 2 models: `Article` and `DialogMessage` and `Gift`:
+```python
+notifier.tasks.tasks:
 
+models = [
+    DialogMessage,
+    Question,
+    Gift,
+]
+
+def register_models():
+    for model in models:
+        post_save.connect(_post_save,
+                          sender=model,
+                          dispatch_uid=uuid.uuid4())
+
+def _post_save(sender, instance, **kwargs):
+    created = kwargs.get('created')
+    if not created:
+        return
+
+    class_name = instance.__class__.__name__
+    action = f'{class_name}_POST_SAVE'.upper()
+
+    post_save_context = PostSaveContext(module=instance.__module__,
+                                        class_name=class_name,
+                                        instance_identifier=instance.pk,
+                                        action=action)
+
+    transaction.on_commit(
+        lambda: _async_post_save_handler.delay(post_save_context._asdict())
+    )
+
+@app.task
+def _async_post_save_handler(post_save_context):
+    perform_action(post_save_context)
+
+def perform_action(post_save_context):
+    module = post_save_context.get('module')
+    class_name = post_save_context.get('class_name')
+    instance_identifier = post_save_context.get('instance_identifier')
+    action = post_save_context.get('action')
+
+    module = module.split('.')[1]
+    model = apps.get_model(app_label=module,
+                           model_name=class_name)
+
+    instance = model.objects \
+        .filter(pk=instance_identifier) \
+        .first()
+
+    if instance is None:
+        return
+
+```
 
