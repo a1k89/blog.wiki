@@ -1,4 +1,4 @@
-### I want to share my own solution Notification system
+### I want to share my solution of Notification system
 
 Notification system consist of 2 separated modules:
 1. `Notifier` - listen changes from models and fill notification model. With Rest API and asynchronous processes.
