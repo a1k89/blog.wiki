@@ -186,7 +186,7 @@ class Notification(models.Model):
 
 ```
 
-6.Now please add in  `perform_action` method:
+6. Now please add in  `perform_action` method:
 ```python
 def perform_action(post_save_context):
      ...
