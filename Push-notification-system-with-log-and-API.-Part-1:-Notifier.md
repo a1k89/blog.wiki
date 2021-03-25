@@ -112,7 +112,7 @@ def perform_action(post_save_context):
 ```
 
 Ok. Now we listen when was create new instance from `models` and transfer information about our instance to `_async_post_save_handler`. 
-We must to complete connect synchronous and asynchronous parts as fast as possible. All calculations, create notification and other actions we must to make in asynchronous code.
+We must to complete transfer information from synchronous to asynchronous part as fast as possible. All calculations, create notification and other actions we must to make in asynchronous code.
 The next step: fill our notification model. But we have different message content (because our models are different). 
 I think the good solution: create `context` fabric and pass `instance` and `action` to it.
 
