@@ -220,7 +220,32 @@ The next step: add API to list notifications for a requested user.
 * views.py
 * urls.py
 
-serializers.py:
+views.py for our module:
+
 ```python
+class NotificationListGenericApiView(generics.ListAPIView):
+    """
+    Get a list of notifications for a current user with pagination. Readonly
+
+    """
+    serializer_class = NotificationSerializer
+    queryset = Notification.objects.all()
+    tags = ['Notifications']
+
+    def get_queryset(self):
+        return Notification\
+            .actions\
+            .for_user(self.request.user)
 ```
+
+...and urls:
+```python
+urlpatterns = [
+    path('', NotificationListGenericApiView.as_view())
+]
+```
+
+Now we can to list all notifications for a requested user.
+
+
 
