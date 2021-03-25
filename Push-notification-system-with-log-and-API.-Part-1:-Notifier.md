@@ -5,8 +5,7 @@ Notification system consist of 2 separated applications:
 2. `Pusher` listen changes from `Notifier` and send push notification to ios/android device
 
 * Part 1: **Notifier** application
-* Part 2: **Pusher** application. Push after notification created
-* Part 3: **Pusher** application. Periodic tasks and push message
+* Part 2: **Pusher** application. Push after notification created and periodic tasks
 
 #### Requirements
 * Our `Notification` must be available through `API`
