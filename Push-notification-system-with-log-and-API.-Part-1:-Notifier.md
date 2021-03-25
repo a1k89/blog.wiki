@@ -210,3 +210,16 @@ class NotifierConfig(AppConfig):
         register_models() # Here!
 ```
 
+Run celery, run project and create instance `Dialog` or `Gift`.
+Now in our `Notification` model we can see new notifications. 
+The next step: add API to list notifications for a requested user. 
+
+8. Create `api` python package inside `notifier`. And add:
+* serializers.py
+* views.py
+* urls.py
+
+serializers.py:
+```python
+```
+
