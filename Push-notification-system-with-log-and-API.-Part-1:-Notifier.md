@@ -1,8 +1,8 @@
 ### I want to share my solution of Notification system
 
 Notification system consist of 2 separated modules:
-1. `Notifier` - listen changes from models and fill notification model. With Rest API and asynchronous processes.
-2. `Pusher` - listen changes from `Notifier` and send push notification to ios/android device (if required)
+1. `Notifier` listen changes from models and fill notification model. With Rest API and asynchronous processes.
+2. `Pusher` listen changes from `Notifier` and send push notification to ios/android device
 
 * Part 1: **Notifier** application
 * Part 2: **Pusher** application. Push after notification created
@@ -12,7 +12,7 @@ Notification system consist of 2 separated modules:
 * Our `Notification` must be available through `API`
 * `Notification` have optional case: `PUSH` (send or not to mobile devices)
 * Our application must be separate from other applications (is like as _service_)
-* Use only Django `post_save` signal
+* Use only Django signals as bridge
 * Our application must work _asynchronous_
 * We want to provide different _icons_, title, body and data on a push message
 
@@ -41,7 +41,8 @@ class Notification(models.Model):
 ```
 3. Register models.
 Now we want to register models and connect it with `post_save` signal.
-For example, I want create notifications for models: `Article` and `DialogMessage` and `Gift`. Also, we must to user `celery` after `post_save` signal completed. `@app.task` - celery application in your Django project
+For example, I want create notifications for models: `Article` and `DialogMessage` and `Gift`. Also, we must to use `celery` after `post_save` signal completed. 
+`@app.task` - celery application in your Django project
 
 ```python
 notifier.tasks.tasks:
