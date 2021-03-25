@@ -1,6 +1,6 @@
 ### I want to share my solution of Notification system
 
-Notification system consist of 2 separated modules:
+Notification system consist of 2 separated applications:
 1. `Notifier` listen changes from models and fill notification model. With Rest API and asynchronous processes.
 2. `Pusher` listen changes from `Notifier` and send push notification to ios/android device
 
