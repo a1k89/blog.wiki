@@ -247,5 +247,13 @@ urlpatterns = [
 
 Now we can to list all notifications for a requested user.
 
+#### Summary
+1. Our `notifier` as a separate module and only listen `post_save` signal from models
+2. Our `notifier` as scalable. Add new model and add `context` and it is all
+3. Our `notifier` has own `API`
+4. `notifier` work asynchronous
+
+In the next part I show you `pusher` - listen changes from `notifier` and send `push notification` to mobile devices
+
 
 
