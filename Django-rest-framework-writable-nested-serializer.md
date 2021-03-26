@@ -1,4 +1,4 @@
-### Prepare
+#### Prepare
 * You have Django and Django rest framework
 * You have `User` with `Profile` as `one-to-one`
 * You have serializers:
@@ -26,10 +26,10 @@ class UserSerializer(serializers.ModelSerializer):
 
 ```
 
-### Problems
+#### Problems
 * You want to update `experience` field in user profile
 
-### Solution
+#### Solution
 Add `update` method in your `UserSerializer` class
 ```python
 class UserSerializer(serializers.ModelSerializer):
