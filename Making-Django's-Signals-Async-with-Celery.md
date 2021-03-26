@@ -21,13 +21,12 @@ tasks.py
 
 import uuid
 from collections import namedtuple
-
 from django.db.models.signals import post_save
-
 from run_celery import app
+
 from some_apps.models import SomeModel1, SomeModel2, SomeModel3
 
-Notifier = namedtuple('Notifier', 'class_name identifier')
+Ctx = namedtuple('Ctx', 'class_name identifier')
 
 models = [
   SomeModel1, 
@@ -44,17 +43,18 @@ def register_models():
 
 
 def _post_save(sender, instance, **kwargs):
-    notifier = Notifier(class_name=instance.__class__.__name__,
+    ctx = Ctx(class_name=instance.__class__.__name__,
                         identifier=instance.pk)
-    _async_post_save_handler.delay(notifier)
+    _async_post_save_handler.delay(ctx)
 
 
 @app.task
-def _async_post_save_handler(notifier: Notifier):
+def _async_post_save_handler(ctx: Ctx):
     """
     Get model and instance from notifier object and then make
     some other logic
     """
+  ...
 ```
 
 3. Add to `apps.py`:
