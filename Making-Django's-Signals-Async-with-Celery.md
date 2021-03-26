@@ -9,12 +9,12 @@
 
 #### Short description
 * Configure celery
-* Create applications (for example, `notifier`)
+* Create application (for example, `notifier`)
 * Configure `post_save` signal through `celery` task
-* Configure `AppConfig` to load our function
+* Configure `AppConfig` to load function
 
 #### Detail
-1. Create `Notifier` applications
+1. Create `notifier` applications
 2. Add `tasks.py`
 ```python
 tasks.py
@@ -27,7 +27,7 @@ from django.db.models.signals import post_save
 from run_celery import app
 from some_apps.models import SomeModel1, SomeModel2, SomeModel3
 
-Notifier = namedtuple('Notifier', 'class_name, identifier')
+Notifier = namedtuple('Notifier', 'class_name identifier')
 
 models = [
   SomeModel1, 
@@ -72,9 +72,11 @@ class NotifierConfig(AppConfig):
         register_models() # here!
 ```
 
-Save and run django and run celery.
+Save and run Django and run celery.
 
 #### Conclusion
 * Through `celery` you may create async handlers to your Django models
 * This solution is great to separate `post_save` and async logic
+
+**Thanks for reading**
 
