@@ -49,4 +49,7 @@ class UserSerializer(serializers.ModelSerializer):
         return super().update(instance, validated_data)
 
 ```
+#### Conclusion
+* Now we may to update user profile easily in one request
 
+**Thanks for reading**
