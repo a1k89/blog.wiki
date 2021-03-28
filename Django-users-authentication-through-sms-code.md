@@ -1,5 +1,6 @@
 Hello, everyone.
 I want to share how to authenticate users in Django through sms code. 
+
 All code available [here](https://github.com/a1k89/django-rest-sms-auth)
 
 #### Prepare
