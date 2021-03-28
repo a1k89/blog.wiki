@@ -13,7 +13,9 @@ All code and demo available [here](https://github.com/a1k89/django-rest-sms-auth
 * Extra: change phone number with confirmation
 
 #### Work
-1. Inside your Django project add new application. For example, `smsauth` and create models.py:
+1. Inside your Django project add new application `smsauth ` 
+
+Add in models.py:
 ```python
 class PhoneCode(models.Model):
     """
