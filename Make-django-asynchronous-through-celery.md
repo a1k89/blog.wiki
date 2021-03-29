@@ -25,7 +25,7 @@ PONG
 ```
 pip install celery
 ```
-3. Create config file. Please don't name at `celery` because may be names conflicts. Type `run_celery`:
+3. Create config file. Please don't name at `celery` because may be names conflicts. For example, `run_celery.py`:
 ```python
 from __future__ import absolute_import, unicode_literals
 import os
