@@ -1,10 +1,6 @@
 #### Prepare
 * You have Django project
-* You want to connect your project with `celery`
-
-#### Problems
-* Tasks take a long time
-* Users must to wait until actions completed
+* You want to connect project with `celery`
 
 #### Short description
 * Install broker (`redis`) globally
@@ -101,4 +97,5 @@ stdout_logfile = <path/to/your/project/ienv>logs/celery.log
 redirect_stderr=true
 environment = LANG=en_US.UTF-8,LC_ALL=en_US.UTF-8
 ```
+**Thanks for reading**
 
