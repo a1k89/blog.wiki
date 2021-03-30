@@ -117,6 +117,14 @@ I think the good solution: create `context` fabric and pass `instance` and `acti
 
 4. Create factory file and past to it:
 ```python
+Data = namedtuple('Data', 'name '
+                          'body '
+                          'recipients '
+                          'is_notify_screen '
+                          'is_push '
+                          'client_action '
+                          'icon ')
+
 class ContextFactory:
     def __init__(self, instance, action,  *args, **kwargs):
         self.instance = instance
@@ -164,8 +172,9 @@ class ContextFactory:
 
             return data
 ```
-Ok. Now we may create notification instance. I like to use `Managers` for models. Yep, many developers like to use `services` to create instance or change it. But for me `Managers` is a good place to any model manipulations
-5. Create `manager` file and past to it:
+Ok. Now we may create notification instance. I like to use `Managers` for models. Yep, many developers like to use `services` to create instance or change it. But for me `Managers` is a good place to any model manipulations.
+
+5.  Create `manager` file and past to it:
 ```python
 
 class NotificationManager(models.Manager):
