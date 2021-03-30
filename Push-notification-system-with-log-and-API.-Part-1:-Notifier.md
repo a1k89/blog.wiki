@@ -1,20 +1,21 @@
-### I want to share one of solution of Notification application
+### I want to share one of solution of notification application
 
 Notification system consist of 2 separated applications:
 1. `Notifier` listen changes from models and fill notification model. With Rest API
 2. `Pusher` listen changes from `Notifier` and send push notification to ios/android device
 
 #### Requirements
-* Our `Notification` must be available through `API` (list of notifications for concrete user)
-* `Notification` have optional case: `PUSH`. If yes - send PUSH (ios/android)
+* `Notification` model must be available through `API` (list of notifications for concrete user)
+* `Notification` model have optional case: `PUSH`. If yes - send PUSH (ios/android)
 * Our application must be separate from other applications (is like as _service_)
 * Use only Django signals to fill notifications model
 * Work _asynchronous_
 * Different icons, title, body and data in each message
+* `Notifier` work only in one direction: listen changes from models -> create notification in model -> (optional) send push
 
 
 #### Part 1: Notifier
-1. Firstly, create `notifier` application inside Django project
+1. Firstly, create `notifier` application inside Django project (I don't know why, but I like it)
 2. Create Notification model:
 ```python
 class Notification(models.Model):
@@ -37,11 +38,9 @@ class Notification(models.Model):
 ```
 3. Register models.
 Now we want to register models and connect it with `post_save` signal.
-For example, I want create notifications for models: `Article` and `DialogMessage` and `Gift`. Also, we must to use `celery` after `post_save` signal completed. 
-`@app.task` - celery application in your Django project
+For example, I want create notifications for models: `Article`, `DialogMessage` and `Gift`
 
 ```python
-notifier.tasks.tasks:
 
 models = [
     DialogMessage,
@@ -107,8 +106,9 @@ def perform_action(post_save_context):
 
 ```
 
-Ok. Now we listen when was create new instance from `models` and transfer information about our instance to `_async_post_save_handler`. 
-We must to complete transfer information from synchronous to asynchronous part as fast as possible. All calculations, create notification and other actions we must to make in asynchronous code.
+Ok. Now we listen creation new instances from `models` and transfer information to `_async_post_save_handler`. 
+* We must to complete transfer information from synchronous to asynchronous part as fast as possible (users can't wait)
+
 The next step: fill our notification model. But we have different message content (because our models are different). 
 I think the good solution: create `context` fabric and pass `instance` and `action` to it.
 
@@ -120,7 +120,7 @@ Data = namedtuple('Data', 'name '
                           'is_notify_screen '
                           'is_push '
                           'client_action '
-                          'icon ')
+                          'icon ') # Helpful namedtuple
 
 class ContextFactory:
     def __init__(self, instance, action,  *args, **kwargs):
@@ -235,7 +235,6 @@ class NotificationListGenericApiView(generics.ListAPIView):
     """
     serializer_class = NotificationSerializer
     queryset = Notification.objects.all()
-    tags = ['Notifications']
 
     def get_queryset(self):
         return Notification\
