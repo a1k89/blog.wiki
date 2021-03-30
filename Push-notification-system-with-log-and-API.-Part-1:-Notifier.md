@@ -9,7 +9,7 @@ Notification system consist of 2 separated applications:
 * `Notification` model have optional case: `PUSH`. If yes - send PUSH (ios/android)
 * Our application must be separate from other applications (is like as _service_)
 * Use only Django signals to fill notification model
-* Work _asynchronous_
+* _asynchronous_
 * Different icons, title, body and data in each message
 * `Notifier` work only in one direction: listen changes from models -> create notification in model -> (optional) send push
 
