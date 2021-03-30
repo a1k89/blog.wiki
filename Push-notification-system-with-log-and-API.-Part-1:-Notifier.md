@@ -1,19 +1,16 @@
-### I want to share my solution of Notification system
+### I want to share one of solution of Notification application
 
 Notification system consist of 2 separated applications:
-1. `Notifier` listen changes from models and fill notification model. With Rest API and asynchronous processes.
+1. `Notifier` listen changes from models and fill notification model. With Rest API
 2. `Pusher` listen changes from `Notifier` and send push notification to ios/android device
 
-* Part 1: **Notifier** application
-* Part 2: **Pusher** application. Push after notification created and periodic tasks
-
 #### Requirements
-* Our `Notification` must be available through `API`
-* `Notification` have optional case: `PUSH` (send or not to mobile devices)
+* Our `Notification` must be available through `API` (list of notifications for concrete user)
+* `Notification` have optional case: `PUSH`. If yes - send PUSH (ios/android)
 * Our application must be separate from other applications (is like as _service_)
-* Use only Django signals as bridge
-* Our application must work _asynchronous_
-* We want to provide different _icons_, title, body and data on a push message
+* Use only Django signals to fill notifications model
+* Work _asynchronous_
+* Different icons, title, body and data in each message
 
 
 #### Part 1: Notifier
