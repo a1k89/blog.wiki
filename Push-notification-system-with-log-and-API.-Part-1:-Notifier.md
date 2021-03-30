@@ -114,6 +114,23 @@ I think the good solution: create `context` fabric (`ContextFactory`) and pass `
 
 4. Create factory file and past to it:
 ```python
+
+class ClientAction(models.TextChoices):
+    OPEN_ANSWER_QUESTION = 'OPEN_ANSWER_QUESTION', 'Open answer on question'
+    OPEN_GIFTS = 'OPEN_GIFTS', 'Open gifts page'
+    OPEN_DIALOGE = 'OPEN_DIALOGE', 'Open dialog detail'
+
+
+class NotifierAction(Enum):
+    DIALOGMESSAGE_POST_SAVE = 'DIALOGMESSAGE_POST_SAVE'
+    QUESTION_POST_SAVE = 'QUESTION_POST_SAVE'
+    GIFT_POST_SAVE = 'GIFT_POST_SAVE'
+
+class Icon(models.TextChoices):
+    INFO = 'info.png', 'info.png'
+    MAIL = 'mail.png', 'mail.png'
+    GIFT = 'gift.png', 'gift.png'
+
 Data = namedtuple('Data', 'name '
                           'body '
                           'recipients '
