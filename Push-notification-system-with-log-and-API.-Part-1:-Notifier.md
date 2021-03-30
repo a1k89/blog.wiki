@@ -110,7 +110,7 @@ Ok. Now we listen creation new instances from `models` and transfer information 
 * We must to complete transfer information from synchronous to asynchronous part as fast as possible (users can't wait)
 
 The next step: fill our notification model. But we have different message content (because our models are different). 
-I think the good solution: create `context` fabric and pass `instance` and `action` to it.
+I think the good solution: create `context` fabric (`ContextFactory`) and pass `instance` and `action` to it. `ContextFactory` make only one task: `instance + action` => data.
 
 4. Create factory file and past to it:
 ```python
