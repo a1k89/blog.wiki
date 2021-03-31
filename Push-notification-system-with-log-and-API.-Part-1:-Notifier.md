@@ -151,10 +151,9 @@ class ContextFactory:
     def create_context(self):
         if self.action == NotifierAction.ARTICLE_POST_SAVE.value:
             body = 'New article!'
-            recipients = [str(x) for x in self.instance.members_uids]
             data = Data(name='New article available',
                         body=body,
-                        recipients=recipients,
+                        recipients=[self.instance.recipients],
                         client_action=ClientAction.OPEN_ARTICLE,
                         is_notify_screen=False,
                         is_push=True,
