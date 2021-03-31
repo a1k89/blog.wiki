@@ -119,6 +119,10 @@ I think the good solution: create `context` fabric (`ContextFactory`) and pass `
 
 4.Create factory file and past to it:
 ```python
+class ClientAction(models.TextChoices):
+    OPEN_ARTICLE = 'OPEN_ARTICLE', 'Open article page'
+    OPEN_MESSAGE = 'OPEN_MESSAGE, 'Open message page'
+    OPEN_GIFTS   = 'OPEN_GIFTS', 'Open gifts page'
 
 class NotifierAction(Enum):
     ARTICLE_POST_SAVE = 'ARTICLE_POST_SAVE'
@@ -151,7 +155,7 @@ class ContextFactory:
             data = Data(name='New article available',
                         body=body,
                         recipients=recipients,
-                        client_action=ClientAction.OPEN_DIALOGE,
+                        client_action=ClientAction.OPEN_ARTICLE,
                         is_notify_screen=False,
                         is_push=True,
                         icon=Icon.MAIL)
@@ -161,7 +165,7 @@ class ContextFactory:
         if self.action == NotifierAction.MESSAGE_POST_SAVE.value:
             data = Data(name='New message',
                         body=self.instance.body,
-                        client_action=ClientAction.OPEN_ANSWER_QUESTION,
+                        client_action=ClientAction.OPEN_MESSAGE,
                         recipients=[self.instance.recipients],
                         is_notify_screen=True,
                         is_push=True,
