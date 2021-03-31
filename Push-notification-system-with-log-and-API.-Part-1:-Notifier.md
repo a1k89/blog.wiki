@@ -16,9 +16,31 @@ Our application consist of 2 separate parts:
 
 #### Part 1: Notifier
 1. Firstly, create `notifier` application inside Django project
-2. Create Notification model:
+2. Create models.py and add:
 ```python
+import uuid
+import enum
+
+from django.db import models
+from django.contrib.auth import get_user_model
+
+
 class Notification(models.Model):
+    class ClientAction(models.TextChoices):
+        OPEN_ARTICLE = 'OPEN_ARTICLE', 'Open article page'
+        OPEN_MESSAGE = 'OPEN_MESSAGE', 'Open message page'
+        OPEN_GIFTS = 'OPEN_GIFTS', 'Open gifts page'
+
+    class NotifierAction(enum.Enum):
+        ARTICLE_POST_SAVE = 'ARTICLE_POST_SAVE'
+        MESSAGE_POST_SAVE = 'MESSAGE_POST_SAVE'
+        GIFT_POST_SAVE = 'GIFT_POST_SAVE'
+
+    class Icon(models.TextChoices):
+        INFO = 'info.png', 'info.png'
+        MAIL = 'mail.png', 'mail.png'
+        GIFT = 'gift.png', 'gift.png'
+        
     uid = models.UUIDField(default=uuid.uuid4,
                            editable=True,
                            unique=True)
