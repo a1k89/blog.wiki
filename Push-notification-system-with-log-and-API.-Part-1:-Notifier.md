@@ -15,8 +15,18 @@ Our application consist of 2 separate parts:
 
 
 #### Part 1: Notifier
+
+Full code of application [here](https://github.com/a1k89/django-rest-sms-auth)
+
+For example, we want to create notification and send push in case:
+* New article was created (`Article` model)
+* New comment was created (`ArticleComment` model)
+* User `A` send gift to user `B` (`Gift` model)
+
+Ok. Let's get a started!
+
 1. Firstly, create `notifier` application inside Django project
-2. Create models.py and add:
+2. Create models.py inside it and add:
 ```python
 class Notification(models.Model):
     uid = models.UUIDField(default=uuid.uuid4,
@@ -41,13 +51,10 @@ class Notification(models.Model):
 3.Register models.
 Now we want to register models and connect it with `post_save` signal.
 
-For example, we want to create notification and send push in case:
-* New article was created (`Article` model)
-* New message was created (`Message` model)
-* User `A` send gift to user `B` (`Gift` model)
+Our application must be fully separate and work only in one direction: listen changes and create notification.
 
+Inside your app create `tasks.py` and add:
 ```python
-
 models = [
     Article,
     Message,
