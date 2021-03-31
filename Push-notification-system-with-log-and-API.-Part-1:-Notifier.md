@@ -146,9 +146,9 @@ class ContextFactory:
 
     def create_context(self):
         if self.action == NotifierAction.ARTICLE_POST_SAVE.value:
-            body = f'{self.instance.owner.first_name}: {self.instance.body}'
+            body = 'New article!'
             recipients = [str(x) for x in self.instance.members_uids]
-            data = Data(name=self.instance.dialog_name,
+            data = Data(name='New article available',
                         body=body,
                         recipients=recipients,
                         client_action=ClientAction.OPEN_DIALOGE,
@@ -158,13 +158,11 @@ class ContextFactory:
 
             return data
 
-        if self.action == NotifierAction.QUESTION_POST_SAVE.value:
-            data = Data(name='New question',
+        if self.action == NotifierAction.MESSAGE_POST_SAVE.value:
+            data = Data(name='New message',
                         body=self.instance.body,
                         client_action=ClientAction.OPEN_ANSWER_QUESTION,
-                        recipients=[
-                            str(self.instance.psychologist.uid)
-                        ],
+                        recipients=[self.instance.recipients],
                         is_notify_screen=True,
                         is_push=True,
                         icon=Icon.INFO)
@@ -173,10 +171,8 @@ class ContextFactory:
         if self.action == NotifierAction.GIFT_POST_SAVE.value:
             data = Data(
                 name='Gift for you!',
-                body=f'User {self.instance.from_user} send a gift!',
-                recipients=[
-                    str(self.instance.owner.uid)
-                ],
+                body='You got a new gift!',
+                recipients=[self.instance.recipients],
                 client_action=ClientAction.OPEN_GIFTS,
                 is_notify_screen=True,
                 is_push=True,
