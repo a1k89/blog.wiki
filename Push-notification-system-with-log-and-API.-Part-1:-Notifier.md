@@ -1,8 +1,8 @@
-### I want to share one of solution of notification application
+### I want to share one of solution notification application
 
-Notification system consist of 2 separated applications:
+Our application consist of 2 separate parts:
 1. `Notifier` listen changes from models and fill notification model. With Rest API
-2. `Pusher` listen changes from `Notifier` and send push notification to ios/android device
+2. `Pusher` listen changes from `Notifier` (Notification model) and send push to ios/android device
 
 #### Requirements
 * `Notification` model must be available through `API` (list of notifications for concrete user)
@@ -15,7 +15,7 @@ Notification system consist of 2 separated applications:
 
 
 #### Part 1: Notifier
-1. Firstly, create `notifier` application inside Django project (I don't know why, but I like it)
+1. Firstly, create `notifier` application inside Django project
 2. Create Notification model:
 ```python
 class Notification(models.Model):
@@ -36,15 +36,19 @@ class Notification(models.Model):
                             choices=Icon.choices,
                             default=Icon.INFO)
 ```
-3. Register models.
+
+3.Register models.
 Now we want to register models and connect it with `post_save` signal.
-For example, I want create notifications for models: `Article`, `DialogMessage` and `Gift`
+For example, we want to create notification and send push in case:
+* New article added (`Article` model)
+* New message added (`Message` model)
+* User `A` send gift to user `B` (`Gift` model)
 
 ```python
 
 models = [
-    DialogMessage,
-    Question,
+    Article,
+    Message,
     Gift,
 ]
 
@@ -109,21 +113,16 @@ def perform_action(post_save_context):
 Ok. Now we listen creation new instances from `models` and transfer information to `_async_post_save_handler`. 
 * We must to complete transfer information from synchronous to asynchronous part as fast as possible (users can't wait)
 
-The next step: fill our notification model. But we have different message content (because our models are different). 
+The next step: fill our notification model. But we have different message content. 
+
 I think the good solution: create `context` fabric (`ContextFactory`) and pass `instance` and `action` to it. `ContextFactory` make only one task: `instance + action` => data.
 
-4. Create factory file and past to it:
+4.Create factory file and past to it:
 ```python
 
-class ClientAction(models.TextChoices):
-    OPEN_ANSWER_QUESTION = 'OPEN_ANSWER_QUESTION', 'Open answer on question'
-    OPEN_GIFTS = 'OPEN_GIFTS', 'Open gifts page'
-    OPEN_DIALOGE = 'OPEN_DIALOGE', 'Open dialog detail'
-
-
 class NotifierAction(Enum):
-    DIALOGMESSAGE_POST_SAVE = 'DIALOGMESSAGE_POST_SAVE'
-    QUESTION_POST_SAVE = 'QUESTION_POST_SAVE'
+    ARTICLE_POST_SAVE = 'ARTICLE_POST_SAVE'
+    MESSAGE_POST_SAVE = 'MESSAGE_POST_SAVE'
     GIFT_POST_SAVE = 'GIFT_POST_SAVE'
 
 class Icon(models.TextChoices):
@@ -146,7 +145,7 @@ class ContextFactory:
         self.__dict__.update(kwargs)
 
     def create_context(self):
-        if self.action == NotifierAction.DIALOGMESSAGE_POST_SAVE.value:
+        if self.action == NotifierAction.ARTICLE_POST_SAVE.value:
             body = f'{self.instance.owner.first_name}: {self.instance.body}'
             recipients = [str(x) for x in self.instance.members_uids]
             data = Data(name=self.instance.dialog_name,
@@ -188,7 +187,7 @@ class ContextFactory:
 ```
 Ok. Now we may create notification instance. I like to use `Managers` for models. Yep, many developers like to use `services` to create instance or change it. But for me `Managers` is a good place to any model manipulations.
 
-5.  Create `manager` file and past to it:
+5.Create `manager` file and past to it:
 ```python
 
 class NotificationManager(models.Manager):
@@ -209,10 +208,9 @@ class Notification(models.Model):
 
 ```
 
-6. Now please add in  `perform_action` method:
+6.Now please add in  `perform_action` method:
 ```python
 def perform_action(post_save_context):
-     ...
      ...
      
     factory = ContextFactory(instance, action)
@@ -220,7 +218,7 @@ def perform_action(post_save_context):
     Notification.actions.create_notification(context)  # Create new notification
 ```
 
-7. Finally, we must to start models listeners:
+7.Finally, we must to start models listeners:
 ```python
 from django.apps import AppConfig
 
@@ -237,7 +235,7 @@ Run celery, run project and create instance `Dialog` or `Gift`.
 Now in our `Notification` model we can see new notifications. 
 The next step: add API to list notifications for a requested user. 
 
-8. Create `api` python package inside `notifier`. And add:
+8.Create `api` python package inside `notifier`. And add:
 * serializers.py
 * views.py
 * urls.py
