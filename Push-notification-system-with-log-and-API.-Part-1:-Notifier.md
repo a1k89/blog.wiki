@@ -55,11 +55,17 @@ Our application must be fully separate and work only in one direction: listen ch
 
 Inside your app create `tasks.py` and add:
 ```python
+models = [
+    Article,
+    ArticleComment,
+    Gift,
+]
+
 def register_models():
     for model in models:
-        post_save.connect( _post_save,
+        post_save.connect(_post_save,
                            sender=model,
-                           dispatch_uid=uuid.uuid4() )
+                           dispatch_uid=uuid.uuid4())
 
 
 def _post_save(sender, instance, **kwargs):
