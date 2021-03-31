@@ -40,8 +40,8 @@ class Notification(models.Model):
 3.Register models.
 Now we want to register models and connect it with `post_save` signal.
 For example, we want to create notification and send push in case:
-* New article added (`Article` model)
-* New message added (`Message` model)
+* New article was created (`Article` model)
+* New message was created (`Message` model)
 * User `A` send gift to user `B` (`Gift` model)
 
 ```python
