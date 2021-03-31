@@ -121,7 +121,7 @@ I think the good solution: create `context` fabric (`ContextFactory`) and pass `
 ```python
 class ClientAction(models.TextChoices):
     OPEN_ARTICLE = 'OPEN_ARTICLE', 'Open article page'
-    OPEN_MESSAGE = 'OPEN_MESSAGE, 'Open message page'
+    OPEN_MESSAGE = 'OPEN_MESSAGE', 'Open message page'
     OPEN_GIFTS   = 'OPEN_GIFTS', 'Open gifts page'
 
 class NotifierAction(Enum):
