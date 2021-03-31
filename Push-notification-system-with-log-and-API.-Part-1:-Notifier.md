@@ -118,37 +118,20 @@ def perform_action(post_save_context):
         return
 ```
 
-Ok. Now we listen creation new instances from `models` and transfer information to `_async_post_save_handler`. 
+Good!. 
+Now we listen creation instances from `models` and transfer information to `_async_post_save_handler`. 
 * We must to complete transfer information from synchronous to asynchronous part as fast as possible (users can't wait)
 
-The next step: fill our notification model. But we have different message content. 
+**The next step:** fill our notification model. But we have different message content. 
 
-I think the good solution: create `context` fabric (`ContextFactory`) and pass `instance` and `action` to it. `ContextFactory` make only one task: `instance + action` => data.
+I think the good solution: create `context` fabric (`ContextFactory`) and pass `instance` and `action` to it. 
+`ContextFactory` make only one task: `instance + action` => data.
+If we will want to add another model we must:
+* Add new model in `models` list
+* Add another `if` in `ContextFactory`
 
-4.Create factory file and past to it:
+4.Create `factory.py` file and past to it:
 ```python
-class ClientAction(models.TextChoices):
-    OPEN_ARTICLE = 'OPEN_ARTICLE', 'Open article page'
-    OPEN_MESSAGE = 'OPEN_MESSAGE', 'Open message page'
-    OPEN_GIFTS   = 'OPEN_GIFTS', 'Open gifts page'
-
-class NotifierAction(Enum):
-    ARTICLE_POST_SAVE = 'ARTICLE_POST_SAVE'
-    MESSAGE_POST_SAVE = 'MESSAGE_POST_SAVE'
-    GIFT_POST_SAVE = 'GIFT_POST_SAVE'
-
-class Icon(models.TextChoices):
-    INFO = 'info.png', 'info.png'
-    MAIL = 'mail.png', 'mail.png'
-    GIFT = 'gift.png', 'gift.png'
-
-Data = namedtuple('Data', 'name '
-                          'body '
-                          'recipients '
-                          'is_notify_screen '
-                          'is_push '
-                          'client_action '
-                          'icon ') # Helpful namedtuple
 
 class ContextFactory:
     def __init__(self, instance, action,  *args, **kwargs):
