@@ -14,10 +14,11 @@ Our application consist of 2 parts:
 * `Notifier` work only in one direction: listen changes from models -> create notification in model -> (optional) send push
 
 
+#### Important
+* Full code of application [here](https://github.com/a1k89/django-rest-sms-auth)
+* How to install and configure celery [here](https://dev.to/a1k89/how-to-install-and-configure-celery-for-django-4o8e)
+
 #### Part 1: Notifier
-
-Full code of application [here](https://github.com/a1k89/django-rest-sms-auth)
-
 For example, we want to create notification and send push in case:
 * New article was created (`Article` model)
 * New comment was created (`ArticleComment` model)
@@ -119,16 +120,11 @@ def perform_action(post_save_context):
 ```
 
 Good!. 
-Now we listen creation instances from `models` and transfer information to `_async_post_save_handler`. 
-* We must to complete transfer information from synchronous to asynchronous part as fast as possible (users can't wait)
+Now we may listen creation instances from each model in `models` and transfer information to `_async_post_save_handler`. 
 
-**The next step:** fill our notification model. But we have different message content. 
+The next step:fill our notification model 
 
-I think the good solution: create `context` fabric (`ContextFactory`) and pass `instance` and `action` to it. 
-`ContextFactory` make only one task: `instance + action` => data.
-If we will want to add another model we must:
-* Add new model in `models` list
-* Add another `if` in `ContextFactory`
+Because we have different content from models, I think the good solution create `context` fabric (`ContextFactory`) and pass `instance` and `action` to it. 
 
 4.Create `factory.py` file and past to it:
 ```python
@@ -178,7 +174,9 @@ class ContextFactory:
 
             return data
 ```
-Ok. Now we may create notification instance. I like to use `Managers` for models. Yep, many developers like to use `services` to create instance or change it. But for me `Managers` is a good place to any model manipulations.
+Ok. Now we may create notification instance. I like to use `Managers` for models. 
+Yep, many developers like to use `services` to create instance or change it. 
+But for me `Managers` is a good place to any model manipulations.
 
 5.Create `manager` file and past to it:
 ```python
