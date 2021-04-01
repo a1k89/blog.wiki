@@ -128,7 +128,6 @@ Because we have different content from models, I think the good solution create 
 
 4.Create `factory.py` file and past to it:
 ```python
-
 class ContextFactory:
     def __init__(self, instance, action,  *args, **kwargs):
         self.instance = instance
@@ -143,7 +142,7 @@ class ContextFactory:
                         body=body,
                         recipients=recipients,
                         client_action=ClientAction.OPEN_ARTICLE,
-                        is_notify_screen=False,
+                        is_notify_screen=True,
                         is_push=True,
                         icon=Icon.MAIL)
 
@@ -173,6 +172,7 @@ class ContextFactory:
             )
 
             return data
+
 ```
 Ok. Now we may create notification instance. I like to use `Managers` for models. 
 Yep, many developers like to use `services` to create instance or change it. 
