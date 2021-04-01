@@ -209,10 +209,9 @@ def perform_action(post_save_context):
     Notification.actions.create_notification(context)  # Create new notification
 ```
 
-7.Finally, we must to start models listeners:
+7.Finally, we must to start models listener:
 ```python
 from django.apps import AppConfig
-
 
 class NotifierConfig(AppConfig):
     name = 'apps.notifier'
