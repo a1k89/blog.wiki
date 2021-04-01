@@ -1,6 +1,6 @@
 ### I want to share one of solution notification application
 
-Our application consist of 2 separate parts:
+Our application consist of 2 parts:
 1. `Notifier` listen changes from models and fill notification model. With Rest API
 2. `Pusher` listen changes from `Notifier` (Notification model) and send push to ios/android device
 
