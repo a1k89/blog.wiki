@@ -180,18 +180,13 @@ But for me `Managers` is a good place to any model manipulations.
 
 5.Create `manager` file and past to it:
 ```python
-
 class NotificationManager(models.Manager):
     def create_notification(self, context: Data):
-        instance = self.create(**context._asdict())  # Create notification firstly
+        context_dict = context._asdict()
+        instance = self.create(**context_dict)  # Create notification firstly
         if instance:
             for recipient in context.recipients:
-                user = get_user_model().objects \
-                    .filter(uid=recipient) \
-                    .first()
-    
-                if user is not None:
-                    instance.recipients.add(user) # Add User to m2m
+                instance.recipients.add(recipient)  # Add User to m2m
 
 class Notification(models.Model):
     ....
@@ -223,7 +218,6 @@ class NotifierConfig(AppConfig):
 
 Run celery, run project and create instance `Dialog` or `Gift`.
 Now in our `Notification` model we can see new notifications. 
-The next step: add API to list notifications for a requested user. 
 
 8.Create `api` python package inside `notifier`. And add:
 * serializers.py
