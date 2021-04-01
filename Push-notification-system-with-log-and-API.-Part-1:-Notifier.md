@@ -15,7 +15,7 @@ Our application consist of 2 parts:
 
 
 #### Important
-* Full code of application [here](https://github.com/a1k89/django-rest-sms-auth)
+* Full code of application [here](https://github.com/a1k89/notifier-demo)
 * How to install and configure celery [here](https://dev.to/a1k89/how-to-install-and-configure-celery-for-django-4o8e)
 
 #### Part 1: Notifier
