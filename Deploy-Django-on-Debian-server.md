@@ -243,9 +243,15 @@ python manage.py collectstatic
 Note 1. Use [letsencrypt - free and great open source solution](https://letsencrypt.org/) \
 Go to the [letsencrypt](https://certbot.eff.org/lets-encrypt/debianbuster-nginx) and see simple steps:\
 ```
-sudo apt-get install certbot python-certbot-nginx
-sudo certbot --nginx
-sudo certbot renew --dry-run
+sudo apt install snapd
+sudo snap install core; sudo snap refresh core
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+sudo certbot --nginx - example.com
+sudo service nginx restart
+
+sudo certbot renew --dry-run # Check renew
+
 ```
 
 Finally, check: https://example.com/ \
