@@ -31,7 +31,7 @@ Reread `.zhrc`:
 ```
 source ~/.zhrc
 ```
-Good. Now if we may to read our variable:
+Good. Now we can to read our variable:
 ```python
 import os
 
