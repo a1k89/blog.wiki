@@ -6,35 +6,62 @@
     * Django `SECRET_KEY` 
     * Another private keys from any services
 
-Yes, you may to save variable directly in your code. **But this is a bad practice**. Because you use Github or another *git solution and save transfer private data from it not safety!
+#### Solution
+Yes, you may to save variable directly in your code. **But this is a bad practice**. Because Github or another *git solution and transfer private data through it **not secure**!
 
-But, we have a good choice: **Environment variables** 
+1. Good choice: **Environment variables** 
 ```python
 import os
 
 os.environ['MY_VAR'] = 'Private value' # Set key-value
-my_var = os.environ.get('MY_VAR') # return 'Private value'
+my_var = os.environ.get('MY_VAR') # Read variable value from anywhere
 ```
-But if we restart server we loose `Environment variables`. To resolve it we may to save `Environment variables` to your .bashrc file (or .zhrc).
 
-I like to use `zch`. Please add to your `~/.zhrc` file:
+But if we restart server we loose `Environment variables`.
+
+2. To resolve it save `Environment variables` to your `.bashrc` file (or _.zhrc_).
+
+I like to use `zch`. Add to your `~/.zhrc` file:
 ```
 ...
 
-export MY_VAR="Private value"
+export MY_VAR="Private value" # Here!
 ```
-Now reread `.zhrc`:
+Reread `.zhrc`:
 ```
 source ~/.zhrc
 ```
-Good. Now if we want to read our variable:
+Good. Now if we may to read our variable:
 ```python
 import os
 
 my_var = os.environ.get('MY_VAR') # return 'Private value'
 ```
 
-For Django you may to use useful wrapper: [django-environ](https://github.com/joke2k/django-environ)
+#### Bonus
+* For Django use useful `environ-wrapper`: [django-environ](https://github.com/joke2k/django-environ)
+* You create `.env` file, past private data to it and simple read it:
+```python
+env = environ.Env()
+environ.Env.read_env()
+
+SECRET_KEY = env('SECRET_KEY')
+
+# Database
+# https://docs.djangoproject.com/en/2.1/ref/settings/#databases
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': env('DB_NAME'),
+        'USER': env('DB_USER'),
+        'PASSWORD': env('DB_PASSWORD'),
+        'HOST': 'localhost',
+        'PORT': '',
+    }
+}
+
+```
+
 
 
 
