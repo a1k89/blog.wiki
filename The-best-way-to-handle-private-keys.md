@@ -59,9 +59,8 @@ DATABASES = {
         'PORT': '',
     }
 }
-* Don't forget to add `.env` to your `.gitignore`
-
 ```
+* Don't forget to add `.env` to your `.gitignore`
 
 
 
