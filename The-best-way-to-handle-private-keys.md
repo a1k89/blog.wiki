@@ -40,7 +40,7 @@ my_var = os.environ.get('MY_VAR') # return 'Private value'
 
 #### Bonus
 * For Django use useful `environ-wrapper`: [django-environ](https://github.com/joke2k/django-environ)
-* Create `.env` file, past private data to it and simple get a values:
+* Create `.env` file, past private data to it and this is all:
 ```python
 env = environ.Env()
 environ.Env.read_env()
@@ -59,6 +59,7 @@ DATABASES = {
         'PORT': '',
     }
 }
+* Don't forget to add `.env` to your `.gitignore`
 
 ```
 
