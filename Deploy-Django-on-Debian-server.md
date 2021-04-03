@@ -37,7 +37,6 @@ User a1
 Port 2022
 ```
 
-
 **Step 2. Return to server and edit `sshd_config` and change `port`.**
 ```
 sudo mcedit /etc/ssh/sshd_config
@@ -66,9 +65,9 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/mas
 ```
 
 **Step 4. Install python from source**
-Note1. I create .python folder inside a home directory. This is a good practic install python to one directory.
+**Note1. **I create .python folder inside a home directory. This is a good practic install python to one directory.
 In a future if you wish to delete it python version - you simple delete folder .python.\
-Note2. `prefix` - directory for installation\
+**Note2.** `prefix` - directory for installation\
 ```
 wget https://www.python.org/ftp/python/3.8.5/Python-3.8.5.tgz
 tar xvf Python-3.8.5.gz
@@ -85,14 +84,11 @@ sudo mcedit ~/.zshrc
 export PATH=$PATH:/home/a1/.python/bin
 ```
 
-
-**Step 5. Cloning project from repo**\
-Github, Bitbucket, Gitlab. Which you wish?
-
+**Step 5. Cloning project from repo**
 
 **Step 6. Install and configure postgreSQL**\
-Note1. Install latest version of postgreSQL\
-Note2. If you have database dump, you may download all data to your new database.\
+_Note1:_ Install latest version of postgreSQL\
+_Note2:_ If you have database dump, you may download all data to your new database.\
 
 ```
 Prepare:
@@ -113,7 +109,7 @@ create database a1db with owner a1dbuser;
 **Step 7. Install packages**
 ```
 Create virtual environment:
-python3.7 -m venv ienv
+python3.8 -m venv ienv
 source ienv/bin/activate
 
 Finally:
