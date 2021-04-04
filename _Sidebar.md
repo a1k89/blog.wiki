@@ -14,11 +14,14 @@
 
 * [Making Django's Signals Async with Celery](https://github.com/a1k89/blog/wiki/Making-Django's-Signals-Async-with-Celery)
 
-* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
-
 * [Python namedtuple as argument to celery task](https://github.com/a1k89/blog/wiki/Python-namedtuple-as-argument-to-celery-task)
 
-### Swift
+### Django&Swift
+
+* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
+
+### Django&React(Redux)
+* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
 
 ### Software development
 
