@@ -16,6 +16,8 @@
 
 * [Python namedtuple as argument to celery task](https://github.com/a1k89/blog/wiki/Python-namedtuple-as-argument-to-celery-task)
 
+* [How to connect Django with React?](https://github.com/a1k89/blog/wiki/How-to-connect-Django-with-React%3F)
+
 ### Django&Swift
 
 * [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
