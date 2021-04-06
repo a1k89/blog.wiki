@@ -1,4 +1,4 @@
-### Django
+### All
   
 * [Deploy Django](https://github.com/a1k89/blog/wiki/Deploy-Django-on-Debian-server)
 
@@ -18,10 +18,4 @@
 
 * [How to connect Django with React?](https://github.com/a1k89/blog/wiki/How-to-connect-Django-with-React%3F)
 
-### Django&Swift
-
-* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
-
-### Django&React(Redux)
-* [How to sync realm with own back end](https://github.com/a1k89/blog/wiki/How-to-sync-realm-with-own-back-end)
 
