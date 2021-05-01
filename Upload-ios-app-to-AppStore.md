@@ -3,3 +3,7 @@
 3. Create `development` and `production` certificates
 4. Click [here](https://developer.apple.com/account/resources/identifiers/list)
 5. In [here](https://appstoreconnect.apple.com/apps) add new app (and configure it). You may add extra features in a future
+6. Apply (click) on each certificates (development.cer/distribution.cer)
+7. Add `apple ID` to your `Xcode` (`Preferences - plus button - apple ID`
+8. Type name of your application (from `appstoreconnect.apple.com/apps`) and choose account to `apple ID`
+
