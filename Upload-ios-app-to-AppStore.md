@@ -10,3 +10,7 @@
 10. Prepare your build and check it. Upload to appstoreconnect. Add tester users
 11. It's all.
 
+**Mark 1**
+If you choose `iCloud` in capabilites change version (build) of your application and finally you will see `icloud directory` in your iCloud
+
+
