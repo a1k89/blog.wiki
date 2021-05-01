@@ -7,5 +7,6 @@
 7. Add `apple ID` to your `Xcode` (`Preferences - plus button - apple ID`
 8. Type name of your application (from `appstoreconnect.apple.com/apps`) and choose account to `apple ID`
 9. Connect any iOS device to computer and click on `refresh` button to send device info to `developer.apple.com` (provision profiles will be created)
-
+10. Prepare your build and check it. Upload to appstoreconnect. Add tester users
+11. It's all.
 
