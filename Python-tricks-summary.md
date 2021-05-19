@@ -57,3 +57,13 @@ with managed_file('hello.txt', 'w') as file:
 
 ```
 #### Writing Pretty APIs With Context Managers
+You may to use `with` for any class. Only use `interface`.
+```python
+class Simple:
+    def __init__(self, name):
+        self.name = name
+    def __enter__(self):
+        return self
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        pass
+```
