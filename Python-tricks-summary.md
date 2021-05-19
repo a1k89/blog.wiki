@@ -166,4 +166,15 @@ class Sync:
 ```
 
 #### 3.2. Lambda are single-expression functions
+* s = lambda x, y: x + y
+* Lambdas you can use:
+```python
+tuples = [(1, 'c'), (2, 'b'), (3, 'a')]
+sorted_tuples = sorted(tuples, key=lambda x: x[1])
+
+```
+* Use lambda only with sorting
+
+#### 3.3. The power of decorators
+
 
