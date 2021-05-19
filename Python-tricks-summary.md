@@ -67,3 +67,21 @@ class Simple:
     def __exit__(self, exc_type, exc_val, exc_tb):
         pass
 ```
+
+### 2.4 Underscores, Dunders and More
+* `_some`: only as hint (pep8) that variable internal use. Not use in python interpretator
+* `some_`: to avoid naming conflict only (*pep8*(
+*  `__some`: to protect the variable. 
+```python
+class Some:
+    def __init__(self):
+        self.name = 'hello'
+        self._name = 'hello'
+        self__name = 'hello'
+
+a = Some()
+a.name # hello
+a._name # hello
+a.__name # error. Now we has: _Some.__name
+
+```
