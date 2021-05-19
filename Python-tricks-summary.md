@@ -40,3 +40,20 @@ with FileManager("hello.txt") as file:
     file.write("some text")
 ```
 
+Also, you may to use:
+```python
+from contextlib import contextmanager
+
+@contextmanager
+def managed_file(name):
+    try:
+        f = open(name, 'w')
+        yield f
+    finally:
+        f.close()
+
+with managed_file('hello.txt', 'w') as file:
+    file.write('some text')
+
+```
+#### Writing Pretty APIs With Context Managers
