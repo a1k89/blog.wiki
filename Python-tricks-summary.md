@@ -196,6 +196,31 @@ def hello(name):
 
 s = hello('Andrei') # <strong><em>Hello Andrei</em></strong>
 ```
+* Decorators with arguments
+```python
+def proxy(func):
+    def wrp(*args, **kwargs):
+        print('make something before')
+        return func(*args, **kwargs)
+
+@proxy
+def some(name, age):
+    return f'hello {name} with {age}'
+
+test = some('Andrei', 32)
+1. You pass function (only function)
+2. You pass args/kwargs. Wrp got it and then run func with unwrap args/kwargs
+```
+* Use `functools`
+```python
+def trace(func):
+    @functools.wraps(func) # this save all metadata for func! 
+    def wrp(*args, **kwargs):
+         return func(*args, **kwargs)
+    return wrp
+```
+
+
 
 
 
