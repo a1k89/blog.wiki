@@ -142,6 +142,15 @@ some = list(map(bark, test_array)) # return ['HELLO', 'WORLD']
 
 ```
 * Nested functions
+```python
+def some(name):
+    def inner(value):
+        return f'hello {value}'
+    return inner(name)
+
+s = some('Andrei') # hello Andrei
+
+```
 * Functions can capture local state
 
 
