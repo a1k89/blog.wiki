@@ -176,5 +176,26 @@ sorted_tuples = sorted(tuples, key=lambda x: x[1])
 * Use lambda only with sorting
 
 #### 3.3. The power of decorators
+* Decorators can modify behavior
+* In multiple decorators:  **bottom-to-top**
+```python
+def strong(func):
+    def wrp():
+        return "<strong>" + func() + "</strong>"
+    return wrp
+
+def em(func):
+    def wrp():
+        return "<em>" + func() + "</em>"
+    return em
+
+@strong
+@em
+def hello(name):
+    return 'Hello {}'.format(name)
+
+s = hello('Andrei') # <strong><em>Hello Andrei</em></strong>
+```
+
 
 
