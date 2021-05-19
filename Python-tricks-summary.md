@@ -152,5 +152,18 @@ s = some('Andrei') # hello Andrei
 
 ```
 * Functions can capture local state
+* Objects can behave like functions (callable)
+```python
+class Sync:
+    def __init__(self, name):
+        self.name = name
 
+    def sync(self):
+         print('object {} was function'.format(self.name))
+
+    def __call__(self):
+        return self.sync()
+```
+
+#### 3.2. Lambda are single-expression functions
 
