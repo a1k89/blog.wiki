@@ -251,4 +251,5 @@ point = (1,10,10)
 show_vector(*point)
 
 ```
-
+#### 3.6 Nothing to Return Here 
+* Any function return `None` if not assign another value
