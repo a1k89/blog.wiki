@@ -240,6 +240,15 @@ Simple: when you see * and ** in params:
 1. You pass no/pos arguments
 2. Function get it and wrapped in tuple and dictionary
  
+#### 3.5. Function argument unpacking
+* use * to unpack tuple (list) and ** to unpack dictionary to params
+```python
+def show_vector(x, y, z):
+    print(x,y,z)
 
+point = (1,10,10)
 
+show_vector(*point)
+
+```
 
