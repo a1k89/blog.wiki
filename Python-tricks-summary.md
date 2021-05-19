@@ -68,7 +68,7 @@ class Simple:
         pass
 ```
 
-### 2.4 Underscores, Dunders and More
+#### 2.4 Underscores, Dunders and More
 * `_some`: only as hint (pep8) that variable internal use. Not use in python interpretator
 * `some_`: to avoid naming conflict only (*pep8*(
 *  `__some`: to protect the variable. 
