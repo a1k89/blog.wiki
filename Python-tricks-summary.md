@@ -83,5 +83,11 @@ a = Some()
 a.name # hello
 a._name # hello
 a.__name # error. Now we has: _Some.__name
+```
+* `__some__`: use for magic method. Please don't name your variable like this
+* `_`: only convention. You may to use this for unpack:
+```python
+car = ('red', 'auto', 12)
+color, _, _ = car
 
 ```
