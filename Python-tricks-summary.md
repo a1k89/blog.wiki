@@ -220,7 +220,26 @@ def trace(func):
     return wrp
 ```
 
+#### 3.4. Fun with *args and **kwargs
+* *args is a tuple
+* **kwargs - is a dictionary
+```python
+def some(required, *args, **kwargs):
+   my_args = args # collect all no positional params and create one tuple
+   my_kw = kwargs # collect all positional params and create dictionary
 
+   print(my_args)
+   print(my_kw)
+
+
+some('hello', 1,2,3,4,5, ['hello'], key1='12', key2=14)
+# [1,2,3,4,5,['hello']]
+# {'key1': 12, 'key2': 14}
+```
+Simple: when you see * and ** in params:
+1. You pass no/pos arguments
+2. Function get it and wrapped in tuple and dictionary
+ 
 
 
 
