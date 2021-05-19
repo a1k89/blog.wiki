@@ -1,9 +1,9 @@
-### 2.1 Assertitions
+#### 2.1 Assertitions
 
 * Use `assert` only for debug
 * `assert` may simple switch on/off
 
-### 2.2 Complacent Comma Placement
+#### 2.2 Complacent Comma Placement
 ```python
 bad:
 names = ['Alex', 'Bob', 'Anna']
@@ -14,7 +14,7 @@ names = ['Alex',
          'Anna',] # comma also important
 ```
 
-### 2.3 Context Manager
+#### 2.3 Context Manager
 Use `with` instead try...finally. `With` automatically close the file
 ```python
 with open('file.txt', 'w') as file:
@@ -90,7 +90,7 @@ a.__name # error. Now we has: _Some.__name
 car = ('red', 'auto', 12)
 color, _, _ = car
 ```
-### 2.5 A shocking Truth about string formatting
+#### 2.5 A shocking Truth about string formatting
 * 'Hello %s' % name - old style ('Hello %(name)s')
 * (python3) 'Hello {}'.format(name)
 * (python3.6) f'Hello {name}'
@@ -102,7 +102,7 @@ t = Template('Hey, $name!')
 t.substitute(name='hello') # Hey, hello
 ```
 
-### 2.6 The Zen of python easter egg
+#### 2.6 The Zen of python easter egg
 ```python
 import this
 
