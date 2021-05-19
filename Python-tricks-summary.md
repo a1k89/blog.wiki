@@ -129,4 +129,19 @@ Namespaces are one honking great idea -- let's do more of those!
 
 ### 3 Effective Functions
 #### 3.1. Python's functions are first-class
+* Functions in python is a object also (like everything in python)
+* Functions can be stored in Data Structures
+* Functions can be passed as argument (decorators. Higher-order functions)
+```python
+def bark(name):
+    return name.upper()
+
+test_array = ['hello',
+              'world',]
+some = list(map(bark, test_array)) # return ['HELLO', 'WORLD']
+
+```
+* Nested functions
+* Functions can capture local state
+
 
