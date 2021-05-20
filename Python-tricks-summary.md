@@ -280,4 +280,30 @@ class NameToShortError(ValueError):
 ...raise NameToShortError('hello')
 ```
 #### 4.4. Cloning objects for fun and profit
+* Create copy for simple:
+```python
+new_list = list(some_list)
+new_dict = dict(some_dict)
+new_set = set(some_set)
+```
+* Making Shallow copies
+```python
+>>> xs = [[1,2,3],[3,4,5]]
+>>> ys = list(xs)
+>>> xs
+[[1, 2, 3], [3, 4, 5]]
+>>> ys.append('hui')
+>>> ys
+[[1, 2, 3], [3, 4, 5], 'hui']
+>>> xs
+[[1, 2, 3], [3, 4, 5]]
+>>> xs[0][1] = 'hui2'
+>>> xs
+[[1, 'hui2', 3], [3, 4, 5]]
+>>> ys
+[[1, 'hui2', 3], [3, 4, 5], 'hui']
+>>> 
+
+
+```
 
