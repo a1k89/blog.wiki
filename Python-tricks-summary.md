@@ -322,3 +322,39 @@ new_set = set(some_set)
 ```
 * Copying arbitrary objects
 Please use `copy` built-in module to copy and deepcopy of object
+```python
+import copy
+
+
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __repr__(self):
+        return f'Point {self.x!r}, {self.y!r}'
+
+
+class Rect:
+    def __init__(self, topleft, bottomright):
+        self.topleft = topleft
+        self.bottomright = bottomright
+
+    def __repr__(self):
+        return f'React {self.topleft}, {self.bottomright}'
+    
+    
+rect = Rect(Point(0,1), Point(4,4))
+srect = copy.copy(rect)
+
+rect.topleft.x = -1000000
+
+
+drect = copy.deepcopy(srect)
+drect.topleft.x = -999999
+
+
+React Point -999999, 1, Point 4, 4
+React Point -1000000, 1, Point 4, 4
+React Point -1000000, 1, Point 4, 4
+```
