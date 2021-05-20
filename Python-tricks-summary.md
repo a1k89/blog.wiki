@@ -292,18 +292,32 @@ new_set = set(some_set)
 >>> ys = list(xs)
 >>> xs
 [[1, 2, 3], [3, 4, 5]]
->>> ys.append('hui')
+>>> ys.append('hei!')
 >>> ys
-[[1, 2, 3], [3, 4, 5], 'hui']
+[[1, 2, 3], [3, 4, 5], 'hei!']
 >>> xs
 [[1, 2, 3], [3, 4, 5]]
->>> xs[0][1] = 'hui2'
+>>> xs[0][1] = 'hei!hei!'
 >>> xs
-[[1, 'hui2', 3], [3, 4, 5]]
+[[1, 'hei!hei!', 3], [3, 4, 5]]
 >>> ys
-[[1, 'hui2', 3], [3, 4, 5], 'hui']
+[[1, 'hei!hei!', 3], [3, 4, 5], 'hui']
 >>> 
-
+```
+* Making Deep copies
+```python
+>>> import copy
+>>> xs = [[1,2,3],[4,5]]
+>>> ys = copy.deepcopy(xs)
+>>> xs
+[[1, 2, 3], [4, 5]]
+>>> ys
+[[1, 2, 3], [4, 5]]
+>>> ys[0][1]='hello'
+>>> ys
+[[1, 'hello', 3], [4, 5]]
+>>> xs
+[[1, 2, 3], [4, 5]]
 
 ```
-
+* Copying arbitrary objects
