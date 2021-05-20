@@ -370,3 +370,35 @@ class Base(metaclass=ABCMeta):
         pass
 ```
 Use `ABCMeta` instead standard way `raise NotImplementedError()` is a best practice
+
+#### 4.6. What namedtuples are good for
+* The some of `extension` of standard tuple
+* Principle: write once - read many
+```python
+from collections import namedtuple
+
+Car = namedtuple('Car', 'color engine style')
+
+mazda = Car('Black', 'gazoline', 'sedan')
+
+color, engine, type_of = mazda
+```
+
+* You may extend namedtuple
+```python
+>>> from collections import namedtuple
+
+>>> Car = namedtuple('Car','color milleage')
+>>> class MyCar(Car):
+...     def hex(self):
+...         if self.color == 'red':
+...              return 'hello'
+...         else:
+...              return 'hai'
+... 
+>>> c = MyCar('red', 1234)
+>>> c.hex()
+'hello'
+```
+
+* Also, `namedtuple` has properties: `_fields`, `_as_dict()`, `_replace()`, `_make()`
