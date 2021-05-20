@@ -273,4 +273,11 @@ a is c # False (another array, another point)
 *  __str__ simple calls __repr__ 
 
 #### 4.3. Defining your own exception classes
+```python
+class NameToShortError(ValueError):
+    pass
+
+...raise NameToShortError('hello')
+```
+#### 4.4. Cloning objects for fun and profit
 
