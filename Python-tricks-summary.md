@@ -253,3 +253,24 @@ show_vector(*point)
 ```
 #### 3.6 Nothing to Return Here 
 * Any function return `None` if not assign another value
+
+### 4 Classes and OOP
+#### 4.1 Object comparisons: is vs ==
+```python
+a = [1,2,3]
+b = a
+
+a == b # True
+a is b # True (points to one array)
+
+c = list(a) # Another array
+a == c # True
+a is c # False (another array, another point)
+```
+
+#### 4.2. String Conversion (__repr__)
+* Add to each class __repr__ (for more information about class when printed to console)
+*  __str__ simple calls __repr__ 
+
+#### 4.3. Defining your own exception classes
+
