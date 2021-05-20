@@ -321,3 +321,4 @@ new_set = set(some_set)
 
 ```
 * Copying arbitrary objects
+Please use `copy` built-in module to copy and deepcopy of object
