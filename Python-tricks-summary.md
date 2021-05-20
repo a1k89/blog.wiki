@@ -358,3 +358,15 @@ React Point -999999, 1, Point 4, 4
 React Point -1000000, 1, Point 4, 4
 React Point -1000000, 1, Point 4, 4
 ```
+
+#### 4.5. Abstract base class keep inheritance in check
+* Use `ABCMeta and abstractmethod`
+```python
+from abc import ABCMeta, abstractmethod
+
+class Base(metaclass=ABCMeta):
+    @abstractmethod
+    def foo(self):
+        pass
+```
+Use `ABCMeta` instead standard way `raise NotImplementedError()` is a best practice
