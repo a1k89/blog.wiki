@@ -402,3 +402,43 @@ color, engine, type_of = mazda
 ```
 
 * Also, `namedtuple` has properties: `_fields`, `_as_dict()`, `_replace()`, `_make()`
+*** so far so good
+
+#### 4.7. Class vs Instance variable pitfalls
+```python
+class Girl:
+    bufer_size = 10
+
+    def __init__(self, name):
+        self.name = name
+
+    def __repr__(self):
+        return f'Girl {self.name} {self.bufer_size} size'
+
+
+anna = Girl('Anna')
+olga = Girl('Olga')
+roxana = Girl('Roxana')
+
+print('Girl model', Girl.bufer_size)
+print(anna)
+anna.bufer_size = 6
+print(anna)
+print('Girl model', Girl.bufer_size)
+
+Girl model 10
+Girl Anna 10 size
+Girl Anna 6 size
+Girl model 10
+```
+* When you assign variable inside class - this is a `class variable` and available through `Class.variable`. 
+* But if you want to get this variable inside instance - you create this variable inside instance and it make a copy from class variable.
+
+#### 4.8. Instance, class and static method demystified
+* Instance method: method for each instance (very simple)
+* Class method: link to class, not any instance
+* Static method: no any instance or class
+* If you need unique method - use `instance method`. If you want to create specific fabric - use `class method`. Finally, for non-class and non-instance methods - use `static method`
+
+### 5. Common data structures in python
+
