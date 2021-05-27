@@ -441,4 +441,41 @@ Girl model 10
 * If you need unique method - use `instance method`. If you want to create specific fabric - use `class method`. Finally, for non-class and non-instance methods - use `static method`
 
 ### 5. Common data structures in python
+* `dict`. The most usefull data structure
+* `collections`:
+```python
+from collections import OrderedDict
+
+od = OrderedDict()
+od['hello'] = 1
+od['welcome'] = 2
+```
+
+* collections.defaultdict - create default key
+* collections.chainMap
+
+#### 5.2 Array Data structure
+* `list' - can add/remove
+* `tuple` - only create and read
+* `array.array`:
+```python
+ar = array('f)
+ar.append(23.0)
+ar.append(2.0)
+
+ar.append('hello') # error!
+```
+
+* `str` - immutable strings (can't insert)
+
+#### 5.2 Records, Structure and data transfer objects
+* `dict` - simple data objects
+* `tuple` - immutable groups of objects
+* `collections.namedtuple`
+* `struct.Struct`
+
+#### 5.4 Sets and multisets
+
+
+
 
