@@ -508,5 +508,40 @@ Counter({'bread': 3, 'sword': 2, 'apple': 1})”
 * `collections.deque` - fast stack
 * `queue.LifoQueue`
 
+#### 5.6 FIFO
+
+
+### 6. Looping and iterations
+#### 6.1 Writing python loop
+* for i in some_arr...
+* (to get index):
+```python
+arr = [1,2,3,4]
+for index, value in enumerate(arr):
+    ...
+```
+* `range(start_value, to_end_value, step(optional))`
+
+#### 6.2 Comprehending Comprehensions
+```python
+
+some_list = [x * x for x in range (1,5) # [1,4,9,16]
+some_dict = {x: x * x for x in range (1,5) if x != 3} # {1: 1, 2: 4, 4: 16 }
+some_set = {x * x for x in range(1,5} # {1,4,9,16} # unordered set!!!
+```
+
+#### 6.3 List slicing tricks and sushi operator
+```python
+lst = [1,2,3,4,5,6]
+ss = lst[1:4] # [2,3,4,] not included last
+ss = lst[1:4:2] # [2,4]
+ss = ls[::-1] # [6,5,4,3,2,1] reverse!!!
+
+del lst[::] # [] this delete all items but save cursor to lst
+
+```
+#### 6.4 Beautiful iterators
+* Python `iterator` protocol
+
 
 
