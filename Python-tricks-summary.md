@@ -475,7 +475,38 @@ ar.append('hello') # error!
 * `struct.Struct`
 
 #### 5.4 Sets and multisets
+* Unordered collection of elements (Mutable)
+* Be careful: when create set:
+```python
+new_set = {1,2,3,4,'10','20','a',12}
+type(new_set) # return set
 
+s = {} # wrong! dict return
+s1 = set() # good! now is set
+```
+* `frozenset` - immutable set
+* `collections.Counter` - multiset
+```python
+“>>> from collections import Counter
+>>> inventory = Counter()
+
+>>> loot = {'sword': 1, 'bread': 3}
+>>> inventory.update(loot)
+>>> inventory
+Counter({'bread': 3, 'sword': 1})
+
+>>> more_loot = {'sword': 1, 'apple': 1}
+>>> inventory.update(more_loot)
+>>> inventory
+Counter({'bread': 3, 'sword': 2, 'apple': 1})”
+```
+#### 5.5 Stacks (LIFO)
+* Lifo - last in first out
+* FIFO - first in first out
+
+* `lists` - simple, built-in stacks
+* `collections.deque` - fast stack
+* `queue.LifoQueue`
 
 
 
