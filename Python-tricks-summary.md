@@ -542,6 +542,43 @@ del lst[::] # [] this delete all items but save cursor to lst
 ```
 #### 6.4 Beautiful iterators
 * Python `iterator` protocol
+* `Iterator`: structure who consist of: `__iter__` and `__next__`
+```python
+class SomeRepeater:
+    def __init__(self, value, limit):
+        self.value = value
+        self.count = 0
+        self.limit = limit
+
+    def __iter__(self)
+        return self
+
+
+    def __next__(self):
+        if self.count >= limit:
+             raise StopIteration()
+        sef.count += 1
+        return self.value
+```
+#### 6.5 Generators simplifier iterators
+* Magic `yield` keyword
+```python
+def generator(value):
+    while True:
+        yield value
+```
+* Some syntax sugar for iterators
+* Generator Expressions vs List Comprehensions:
+```python
+lst = [x for x in range(100)] # return list. And list all in memory
+gen = (x for x in range(100)) # return generator objects. And values not located in a memory!
+```
+* You may filtering values in generator:
+```python
+gen = (x for x in range(100) if x % 2 == 0)
+```
+#### 6.7 Iterator chains
+
 
 
 
