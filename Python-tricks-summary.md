@@ -1,3 +1,19 @@
+#### Before
+* `solid` - Single responsibility, open/closed, Liskov substitution, Interface segregation, Dependency inversion 
+(единственная работа для объекта. 
+Открыт для расширения и закрыт для изменения. 
+Подкласс должен соответствовать родительскому классу. 
+Строить тонкие клиенты.
+Зависимость от абстракций, а не от реализаций)
+
+* Patterns
+1. Creational: Fabric (abstract), singleton, builder
+2. Structural: adapter, decorator, facade
+3. Behavioral: iterator, mediator, template, strategy
+
+
+
+
 #### 2.1 Assertitions
 
 * Use `assert` only for debug
