@@ -1,0 +1,1 @@
+# Chapter 8. Encapsulating Algorithms: The Template Method Pattern
