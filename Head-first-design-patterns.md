@@ -46,7 +46,49 @@ cook2.cook()
 
 
 # Chapter 9. Well-Managed Collections: The Iterator and Composite Patterns
-* Content
+## With `Iterator` we incapsulate all mechanic of accessing to item in items
+* We must to create `Iterator` (has_next, next)
+* We must to pass this iterator to object
+
+```python
+elements = ['Car', 'Cat', 'Dog', 'People']
+
+
+class ElementsIterator:
+    _position = 0
+
+    def __init__(self, elements):
+        self.elements = elements
+        self.position = 0
+
+    def __next__(self):
+        try:
+            element = self.elements[self.position + 1]
+            self.position += 1
+
+        except IndexError:
+            raise StopIteration()
+
+        return element
+
+
+class MyAwesomeObjects:
+    def __iter__(self):
+        return ElementsIterator(elements=elements)
+
+
+if __name__ == '__main__':
+    awesome = iter(MyAwesomeObjects())
+    while True:
+        try:
+            print(next(awesome))
+        except StopIteration:
+            break
+
+    """ or """
+    for el in MyAwesomeObjects():
+        print(el)
+```
 # Chapter 10. The State of Things: The State Pattern
 * Content
 # Chapter 11. Controlling Object Access: The Proxy Pattern
