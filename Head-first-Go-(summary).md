@@ -10,7 +10,14 @@ go version - check version
 ```
 
 # Chapter 2. which code runs next?: Conditionals and Loops 
-* Content will be here
+* If/else - is like as python if/else
+* Methods can return `error`. Please catch it in `err` variable
+* 
+```go
+for someVar := 1; someVar < 100; someVar ++ {
+   fmt.PrintLn("some var: ", someVar)
+}
+```
 
 # Chapter 3. call me: Functions 
 * Content will be here
