@@ -20,7 +20,10 @@ for someVar := 1; someVar < 100; someVar ++ {
 ```
 
 # Chapter 3. call me: Functions 
-* Content will be here
+* `go` is a **pass-by-value**
+* `Pointers` - use `&` to catch original (not copy)
+* To declare pointer: `&int`, to pass - `*someValue`
+
 
 # Chapter 4. bundles of code: Packages
 * Content will be here
