@@ -1,3 +1,4 @@
+[https://python-patterns.guide/python/module-globals/#the-constant-pattern](helpers)
 # Chapter 8. Encapsulating Algorithms: The Template Method Pattern
 ## Steps:
 * Define abstract class
