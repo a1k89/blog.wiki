@@ -28,11 +28,11 @@ class Cooking(ABC):
 
 class CookOne(Cooking):
     def add_ingredients():
-        print("add potato"
+        print("add potato")
 
 class CookTwo(Cooking):
     def add_ingredients():
-        print("add banana"
+        print("add banana")
 
 
 
