@@ -1,5 +1,11 @@
 # Chapter 8. Encapsulating Algorithms: The Template Method Pattern
-* Content
+## Steps:
+* Define abstract class
+* Define method inside it. For example, `def cook(): pass`
+* Define steps inside class
+* Write this steps inside `cook`
+* Also, you may to create `hook` - to coordinate with subclasses
+
 
 # Chapter 9. Well-Managed Collections: The Iterator and Composite Patterns
 * Content
