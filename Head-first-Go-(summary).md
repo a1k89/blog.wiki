@@ -1,5 +1,13 @@
 # Chapter 1. let’s get going: Syntax Basics
-* Content will be here
+* Static types
+* You may use := to assign value and type for variable at once (in once action)
+* Commands:
+```go
+go run hello.go - simple run (testing)
+go fmt hello.go - format file (is like as linter)
+go build hello.go - make build (executable file)
+go version - check version
+```
 
 # Chapter 2. which code runs next?: Conditionals and Loops 
 * Content will be here
