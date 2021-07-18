@@ -65,7 +65,14 @@ for scanner.Scan() {
 ```
 
 # Chapter 6. appending issue: Slices
-* Content will be here
+* Slice is a top of array
+* Declare:
+```go
+var mySlice []string
+mySlice = append(mySlice, "hello")
+mySlice = append(mySlice, "bay")
+
+```
 
 # Chapter 7. labeling data: Maps
 * Content will be here
