@@ -35,7 +35,20 @@ for someVar := 1; someVar < 100; someVar ++ {
 
 
 # Chapter 5. on the list: Arrays
-* Content will be here
+* Declare arrays:
+```go
+var someArr [3]int
+or
+someArr := [3]int
+or
+someArr := [3]int {1,2,3}
+```
+* Loop as:
+```go
+for index, value := range someArr {
+    ... some logic here
+}
+```
 
 # Chapter 6. appending issue: Slices
 * Content will be here
