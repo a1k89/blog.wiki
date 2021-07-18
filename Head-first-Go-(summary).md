@@ -26,7 +26,13 @@ for someVar := 1; someVar < 100; someVar ++ {
 
 
 # Chapter 4. bundles of code: Packages
-* Content will be here
+* `<user>/go/bin|package|src`
+* In `src` your modules
+* You may to create packages: `<packagename>/packagename.go`
+* For import - use first letter of function or constant as a big!
+* go install <package> - save bin (executable) file of package in bin directory
+* godoc -http=:8000 - documentation
+
 
 # Chapter 5. on the list: Arrays
 * Content will be here
