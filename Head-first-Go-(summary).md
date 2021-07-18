@@ -49,6 +49,20 @@ for index, value := range someArr {
     ... some logic here
 }
 ```
+* Read from file:
+```go
+file, err := os.Open("filename")
+if err != nil {
+    log.Fatal(err)
+}
+scanner := bufio.NewScanner(file)
+
+// Read each line of file:
+for scanner.Scan() {
+    line := scanner.Text()
+    ...make some work..
+}
+```
 
 # Chapter 6. appending issue: Slices
 * Content will be here
