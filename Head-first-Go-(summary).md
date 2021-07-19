@@ -73,6 +73,12 @@ mySlice = append(mySlice, "hello")
 mySlice = append(mySlice, "bay")
 
 ```
-
+**19.07.2021**
 # Chapter 7. labeling data: Maps
+* Content will be here
+
+# Chapter 8. building storage: Structs
+* Content will be here
+
+# Chapter 9. you’re my type: Defined Types
 * Content will be here
