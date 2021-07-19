@@ -112,4 +112,37 @@ people := People{name: "Alex", "Country": "RU", "City":"MSK", "Street":"Noname"}
 ```
 
 # Chapter 9. you’re my type: Defined Types
-* Content will be here
+* You may create you own type
+* Is like as from `swift` (typealias..)
+* To create you own type:
+```go
+type MyOwnString string
+
+myStr := MyOwnString("Hello)
+....
+
+```
+* In Go you may to create `like swift extensions` - pass type as `reciever`:
+```go
+type MyOwnString string
+
+func (m MyOwnString) SayHello() {
+    fmt.Println("say hello from", m)
+}
+```
+* With pointers (not by value):
+```go
+type MyOwnString string
+
+func (m *MyOwnString) SayHello() {
+    m = "Buy world!"
+    fmt.Println("say hello from", m)
+}
+
+func main() {
+    myVar := MyOwnString("hello world") // if print - return hello world
+    myVar.SayHello()
+    fmt.Print(myVar) // Return Buy world!
+}
+
+```
