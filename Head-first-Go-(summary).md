@@ -76,7 +76,14 @@ mySlice = append(mySlice, "bay")
 ```
 **19.07.2021**
 # Chapter 7. labeling data: Maps
-* Content will be here
+* `Map` is like as `Dict` in `python`
+* To create map:
+```go
+var myMap map[string]int // declare here
+myMap = make(map[string]int) // Create empty map
+or
+myMap := map[string]int{} // Declare and create empty map
+```
 
 # Chapter 8. building storage: Structs
 * Content will be here
