@@ -84,6 +84,12 @@ myMap = make(map[string]int) // Create empty map
 or
 myMap := map[string]int{} // Declare and create empty map
 ```
+* In python we can get value of dict via `get('some_key')`. In go:
+```go
+myMap := map[string]int{"one":1, "two":2}
+value, ok := myMap["one"] // ok is true
+value2, ok := myMap["hello"] // ok is false 
+```
 
 # Chapter 8. building storage: Structs
 * Content will be here
