@@ -1,3 +1,4 @@
+**17.07.2021**
 # Chapter 1. let’s get going: Syntax Basics
 * Static types
 * You may use := to assign value and type for variable at once (in once action)
