@@ -92,7 +92,24 @@ value2, ok := myMap["hello"] // ok is false
 ```
 
 # Chapter 8. building storage: Structs
-* Content will be here
+* Is like as `class` in python
+* Create structure:
+```go
+type Address struct {
+    Country string
+    City string
+    Street string
+}
+
+type People struct {
+    Name string
+    Address
+}
+
+....in some code
+
+people := People{name: "Alex", "Country": "RU", "City":"MSK", "Street":"Noname"}
+```
 
 # Chapter 9. you’re my type: Defined Types
 * Content will be here
