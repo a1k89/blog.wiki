@@ -196,7 +196,23 @@ myInstance.method4()
 
 
 # Chapter 13. sharing work: Goroutines and Channels 
-* Content will be here
+* Goroutines - is like as courutines in python
+* To use func as `goroutine` simple add `go` before it
+* The main function may completed early then goroutines completed
+* To coordinate goroutines use `channels`:
+```go
+func someFunc(channel chan int) {
+   ...some logic
+   channel <- "hello"
+}
+
+func main() {
+   channel := make(chan int)
+   go someFunc(channel)
+   
+   fmt.Println(channel) 
+}
+```
 
 # Chapter 14. code quality assurance: Automated Testing
 * Content will be here 
