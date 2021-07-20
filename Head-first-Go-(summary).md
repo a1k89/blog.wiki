@@ -190,7 +190,10 @@ myInstance.method4()
 ```
 * `fmt.Print` is also firstly read interface (find `String() string` method inside object)
 # Chapter 12. back on your feet: Recovering from Failure
-* Content will be here
+* Use `defer` to run function anyway (for example, close file if we have some errors in runtime)
+* Use `panic` to run panic (to panic), and `recover` for recover from panic
+* Don't use `panic+recover` as `try-except`. Is a bad practice
+
 
 # Chapter 13. sharing work: Goroutines and Channels 
 * Content will be here
