@@ -170,8 +170,25 @@ func (m *SomeStruct)GetTitle() string {
 * Getter/setter - for incapsulate fields (and protect it)
 
 # Chapter 11. what can you do?: Interfaces
-* Content will be here
+* Interfaces is like as `swift` interfaces
+* You declare as:
+```go
+type MyAwesomeInterface interface {
+   func method1()
+   func method2()
+}
+```
+* In swift we assign interface to object explicity. In Go - don't
+* We only must to provide all methods from interface inside our class
+* To unwrap (get concrete  class) from interface:
+```go
 
+myInstance := MyAwesomeInterface.(MySuperClass)
+myInstance.method3()
+myInstance.method4()
+...
+```
+* `fmt.Print` is also firstly read interface (find `String() string` method inside object)
 # Chapter 12. back on your feet: Recovering from Failure
 * Content will be here
 
