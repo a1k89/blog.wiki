@@ -168,3 +168,16 @@ func (m *SomeStruct)GetTitle() string {
 }
 ```
 * Getter/setter - for incapsulate fields (and protect it)
+
+# Chapter 11. what can you do?: Interfaces
+* Content will be here
+
+# Chapter 12. back on your feet: Recovering from Failure
+* Content will be here
+
+# Chapter 13. sharing work: Goroutines and Channels 
+* Content will be here
+
+# Chapter 14. code quality assurance: Automated Testing
+* Content will be here 
+
