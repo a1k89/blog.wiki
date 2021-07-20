@@ -144,5 +144,27 @@ func main() {
     myVar.SayHello()
     fmt.Print(myVar) // Return Buy world!
 }
-
 ```
+**20.07.2021**
+# Chapter 10. keep it to yourself: Encapsulation and Embedding
+* In Go we can embed one structure to another as anonymous
+* All fields from child structure will be available in parent (embed)
+* Go has setter and getter
+* Setter:
+```go
+func (m *SomeStruct) SetTitle(title string) error {
+    // Make validation
+    if utf8.RuneCountInString(title) > 10 {
+	return errors.New("So much characters")
+     }
+    m.title = title
+    return nil
+}
+```
+* Getter:
+```go
+func (m *SomeStruct)GetTitle() string {
+    return m.title
+}
+```
+* Getter/setter - for incapsulate fields (and protect it)
