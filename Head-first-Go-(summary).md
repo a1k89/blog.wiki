@@ -214,6 +214,25 @@ func main() {
 }
 ```
 
+**21.07.2021**
 # Chapter 14. code quality assurance: Automated Testing
-* Content will be here 
+* Create `_test.go` file and write tests
+* Example:
+```go
+import "testing"
+
+func TestSomeFunc(t *testing.T) {
+  want = "some want value"
+  got  = "some got value"
+
+  if want != got {
+     t.Error("Want not equal got!")
+   }
+}
+
+```
+* The best practice - use `TDD - Test Driven Development`
+* The best practice also - use `TDT` - `Table driven testing` (you create a struct where declare `want` and `got` lists)
+
+
 
