@@ -259,3 +259,6 @@ func main()  {
 	log.Fatalln(err)
 }
 ```
+# Chapter 16. a pattern to follow: HTML Templates 
+* Use `html/template` to render html
+* You provide context in `html.Execute` (is like as Django `render_to_response`)
