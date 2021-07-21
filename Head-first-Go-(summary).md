@@ -234,5 +234,5 @@ func TestSomeFunc(t *testing.T) {
 * The best practice - use `TDD - Test Driven Development`
 * The best practice also - use `TDT` - `Table driven testing` (you create a struct where declare `want` and `got` lists)
 
-
-
+# Chapter 15. responding to requests: Web Apps
+* Content
