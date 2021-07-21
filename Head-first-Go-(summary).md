@@ -235,4 +235,27 @@ func TestSomeFunc(t *testing.T) {
 * The best practice also - use `TDT` - `Table driven testing` (you create a struct where declare `want` and `got` lists)
 
 # Chapter 15. responding to requests: Web Apps
-* Content
+* Use `net/http`
+* Example:
+```go
+package main
+
+import (
+	"log"
+	"net/http"
+)
+
+func viewHandler(writer http.ResponseWriter, request *http.Request) {
+	message := []byte("hello world")
+	_, err := writer.Write(message)
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+func main()  {
+	http.HandleFunc("/hello", viewHandler)
+	err := http.ListenAndServe(":8080", nil)
+	log.Fatalln(err)
+}
+```
