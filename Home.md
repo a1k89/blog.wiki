@@ -18,4 +18,6 @@
 
 * [How to connect Django with React?](https://github.com/a1k89/blog/wiki/How-to-connect-Django-with-React%3F)
 
+* [How to add unique field to existing Django model](https://github.com/a1k89/Blog/wiki/How-to-add-unique-field-to-existing-Django-model)
+
 
