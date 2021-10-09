@@ -25,4 +25,18 @@ for file in files:
     CommentFile.objects.create(comment=comment, file=file)
 ```
 And that's it! Django save you `MemoryFileUploadHandler` or `TemporaryFileUploadHandler` to you real file with `upload_to` path.
+7. In a case with get image/file from remote URL:
+```python
+from django.core.files.temp import NamedTemporaryFile
+from django.core.files import File
+from requests import get
+
+request = get("https://cdn.shopify.com/s/files/1/0287/6846/9067/files/Michael-Kors-ad-campaign-the-impression-001-1-770x513_750x513_crop_center.jpg?v=1632498240")
+tmp_file = NamedTemporaryFile(delete=True) # Create tmp file
+tmp_file.write(request.content) # Write content to tmp_file
+tmp_file.flush()
+
+real_file = File(tmp_file, name='hello.jpg') # Create Django-like file with name
+DjangoModelWithFileField.objects.create(file=real_file) # Save 
+```
 
