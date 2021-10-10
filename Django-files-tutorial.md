@@ -1,4 +1,4 @@
-### Django **how to** save file manually from any source to **FileField**
+### **How to** save file manually from any source to **FileField**
 
 I worked many times with incoming files from user.
 * User send one or many files used by rest api (_multipart/form-data_)
