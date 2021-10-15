@@ -20,7 +20,7 @@ class CustomFlatPageAdmin(FlatPageAdmin):
 
 ```
 7. Create templates folder: `templates/flatpages/default.html`
-``
+```
 {% load martortags %}
 
 <!DOCTYPE html>
@@ -39,3 +39,4 @@ class CustomFlatPageAdmin(FlatPageAdmin):
 </body>
 </html>
 ```
+8. Now you may to create simple hello-world page in admin and will see result in url path: /pages/hello-world/
