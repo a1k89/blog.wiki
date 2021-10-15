@@ -38,4 +38,4 @@ class CustomFlatPageAdmin(FlatPageAdmin):
   </div>
 </body>
 </html>
-``
+```
