@@ -1,3 +1,6 @@
+Before: 
+Set you domain gitlab.xxx.com A-zone to your IP address
+
 1. `sudo apt-get update && sudo apt-get upgrade`
 2. sudo apt-get install -y curl openssh-server ca-certificates perl
 3. curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ee/script.deb.sh | sudo bash
