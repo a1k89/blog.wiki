@@ -11,3 +11,8 @@ Set you domain gitlab.xxx.com A-zone to your IP address
 8. Next you may to go your https gitlab server (https://gitlab.xxx.com)
 9. sudo vim /etc/gitlab/initial_root_password. Copy password and enter to dashboard. Change current root password
 10. https://www.bitslovers.com/gitlab-ci-build-docker-image-and-push-to-ecr/
+
+Далее, необходимо сделать подключение к кубернетис из гитлаба
+1. Заходим в консоль yc init
+2. Получаем креды yc managed-kubernetes cluster get-credentials <id кластера> --external и сохраняем
+3. 
